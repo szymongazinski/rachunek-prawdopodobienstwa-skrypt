@@ -1,0 +1,23 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[OT4,plmath]{polski}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=4.4cm,>=stealth,font=\large]
+  \draw[->] (-4.7,0)--(4.9,0) node[right] {$x$};
+  \draw[->] (-4.45,0)--(-4.45,.87) node[above] {$f(x)$};
+  \draw[densely dotted] (0,0)--(0,.83);
+  \draw[very thick,domain=-4.3:4.3,samples=150]
+    plot (\x,{exp(-(\x)^2/(2*.5^2))/(.5*sqrt(2*pi))});
+  \draw[very thick,dashed,domain=-4.3:4.3,samples=150]
+    plot (\x,{exp(-(\x)^2/2)/sqrt(2*pi)});
+  \draw[very thick,dash dot,domain=-4.3:4.3,samples=150]
+    plot (\x,{exp(-(\x)^2/(2*1.5^2))/(1.5*sqrt(2*pi))});
+  \node[below] at (0,-.015) {$m$};
+  \draw[very thick] (1.7,.76)--(2.6,.76);
+  \node[right] at (2.7,.76) {$\sigma=\tfrac12$};
+  \draw[very thick,dashed] (1.7,.62)--(2.6,.62);
+  \node[right] at (2.7,.62) {$\sigma=1$};
+  \draw[very thick,dash dot] (1.7,.48)--(2.6,.48);
+  \node[right] at (2.7,.48) {$\sigma=\tfrac32$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,313 @@
+% Wykład 8: IMG_7213--IMG_7229, w kolejności numerów zdjęć.
+\poczatekwykladu{8}
+
+\begin{proof}[Dowód twierdzenia~\ref{tw:calkowanie-wzgledem-rozkladu}]
+Zaczynamy od indykatora zbioru borelowskiego $A\subseteq\R$.
+Dla $f=\mathbf{1}_A$ mamy
+\begin{align*}
+  \mathbb{E}f(X)
+    &=\int_\Omega\mathbf{1}_A(X(\omega))\,d\PP(\omega)
+      =\PP(X\in A)=\mu_X(A)\\
+    &=\int_\R\mathbf{1}_A(x)\,d\mu_X(x)
+      =\int_\R f(x)\,d\mu_X(x).
+\end{align*}
+Jeżeli $f=\sum_{i=1}^n a_i\mathbf{1}_{A_i}$ jest funkcją prostą,
+gdzie $a_i\in\R$ i $A_i\in\B(\R)$, to z liniowości oraz poprzedniego
+kroku wynika
+\begin{align*}
+  \mathbb{E}f(X)
+    &=\sum_{i=1}^n a_i\mathbb{E}\mathbf{1}_{A_i}(X)
+      =\sum_{i=1}^n a_i\int_\R\mathbf{1}_{A_i}(x)\,d\mu_X(x)\\
+    &=\int_\R\sum_{i=1}^n a_i\mathbf{1}_{A_i}(x)\,d\mu_X(x)
+      =\int_\R f(x)\,d\mu_X(x).
+\end{align*}
+Dla dowolnej nieujemnej funkcji borelowskiej $f$ wybieramy ciąg
+nieujemnych borelowskich funkcji prostych $f_n\uparrow f$ punktowo.
+Wówczas także $f_n(X)\uparrow f(X)$. Dwukrotnie stosujemy twierdzenie
+o zbieżności monotonicznej:
+\[
+  \mathbb{E}f(X)
+    =\lim_{n\to\infty}\mathbb{E}f_n(X)
+    =\lim_{n\to\infty}\int_\R f_n\,d\mu_X
+    =\int_\R f\,d\mu_X.
+\]
+Wreszcie dla funkcji rzeczywistej piszemy $f=f^+-f^-$ i stosujemy
+udowodnioną równość do obu części. Zastosowanie jej do $|f|$ daje
+\[
+  \mathbb{E}|f(X)|=\int_\R|f(x)|\,d\mu_X(x),
+\]
+więc całkowalność po obu stronach jest równoważna. Jeżeli całki są
+skończone, odejmujemy równości dla $f^+$ i $f^-$, otrzymując tezę.
+\end{proof}
+
+\begin{uwaga}[Istnienie wartości oczekiwanej funkcji zmiennej]
+Równości dla części dodatniej i ujemnej obowiązują również wtedy,
+gdy całki mają wartość $+\infty$. Jeżeli dokładnie jedna z liczb
+$\mathbb{E}f^+(X)$ i $\mathbb{E}f^-(X)$ jest nieskończona, to
+$\mathbb{E}f(X)$ oraz $\int_\R f\,d\mu_X$ mają tę samą wartość
+rozszerzoną: odpowiednio $+\infty$ albo $-\infty$.
+Jeżeli obie są nieskończone, żadne z tych wyrażeń nie jest określone,
+ponieważ prowadziłoby do różnicy $\infty-\infty$.
+Zatem zarówno istnienie, jak i wartość $\mathbb{E}f(X)$ zależą
+wyłącznie od funkcji $f$ oraz rozkładu $\mu_X$.
+\end{uwaga}
+
+\begin{przyklad}[Wartość oczekiwana rozkładu Poissona]
+Niech $X\sim\operatorname{Pois}(\lambda)$, $\lambda>0$.
+Ze wzoru dla rozkładu dyskretnego otrzymujemy
+\begin{align*}
+  \mathbb{E}X
+    &=\sum_{k=0}^\infty k\,\frac{\lambda^k}{k!}e^{-\lambda}
+      =e^{-\lambda}\sum_{k=1}^\infty\frac{\lambda^k}{(k-1)!}\\
+    &=\lambda e^{-\lambda}\sum_{j=0}^\infty\frac{\lambda^j}{j!}
+      =\lambda e^{-\lambda}e^\lambda=\lambda.
+\end{align*}
+Dla $\lambda=0$ zmienna jest równa zeru prawie na pewno,
+więc ten sam wzór nadal obowiązuje.
+\end{przyklad}
+
+\begin{proof}[Uzasadnienie wniosku~\ref{wn:wartosc-oczekiwana-z-gestosci}]
+Dla $h=\mathbf{1}_A$, gdzie $A\in\B(\R)$, z definicji gęstości mamy
+\[
+  \mathbb{E}\mathbf{1}_A(X)=\PP(X\in A)
+    =\int_A f_X(x)\,dx
+    =\int_\R\mathbf{1}_A(x)f_X(x)\,dx.
+\]
+Przechodzimy następnie do funkcji prostych przez liniowość,
+do funkcji nieujemnych przez zbieżność monotoniczną,
+a do funkcji całkowalnych przez rozkład na część dodatnią i ujemną,
+tak samo jak w dowodzie twierdzenia~\ref{tw:calkowanie-wzgledem-rozkladu}.
+\end{proof}
+
+\begin{przyklad}[Średnie pole koła o losowym promieniu]
+Promień $R$ koła ma rozkład $\operatorname{Exp}(\lambda)$,
+gdzie $\lambda>0$. Pole koła jest funkcją $h(R)=\pi R^2$, zatem
+\begin{align*}
+  \mathbb{E}(\pi R^2)
+    &=\int_\R\pi r^2 f_R(r)\,dr
+      =\pi\lambda\int_0^\infty r^2e^{-\lambda r}\,dr\\
+    &=\frac{\pi}{\lambda^2}\int_0^\infty u^2e^{-u}\,du
+      =\frac{\pi}{\lambda^2}\Gamma(3)
+      =\frac{2\pi}{\lambda^2}.
+\end{align*}
+W trzeciej równości podstawiliśmy $u=\lambda r$.
+\end{przyklad}
+
+\section{Wariancja}
+\label{sec:wariancja}
+
+\begin{definicja}
+\label{def:wariancja}
+Niech $\mathbb{E}|X|<\infty$ oraz
+$\mathbb{E}(X-\mathbb{E}X)^2<\infty$.
+Liczbę
+\[
+  \operatorname{Var}X=\mathbb{E}(X-\mathbb{E}X)^2
+\]
+nazywamy \emph{wariancją} zmiennej losowej $X$.
+\end{definicja}
+
+\begin{fakt}
+\label{fakt:wariancja-drugi-moment}
+Jeżeli $X$ spełnia warunki definicji~\ref{def:wariancja}, to
+\[
+  \operatorname{Var}X=\mathbb{E}X^2-(\mathbb{E}X)^2.
+\]
+\end{fakt}
+\begin{proof}
+Oznaczmy $m=\mathbb{E}X$. Nierówność
+$X^2\leq2(X-m)^2+2m^2$ zapewnia, że $\mathbb{E}X^2<\infty$.
+Możemy więc zastosować liniowość:
+\begin{align*}
+  \operatorname{Var}X
+    &=\mathbb{E}(X-m)^2
+      =\mathbb{E}(X^2-2mX+m^2)\\
+    &=\mathbb{E}X^2-2m\mathbb{E}X+m^2
+      =\mathbb{E}X^2-m^2.
+\end{align*}
+\end{proof}
+
+\begin{uwaga}
+Z nieujemności wariancji wynika
+\[
+  (\mathbb{E}X)^2\leq\mathbb{E}X^2,
+  \qquad |\mathbb{E}X|\leq\sqrt{\mathbb{E}X^2}.
+\]
+\end{uwaga}
+
+\subsection{Własności wariancji}
+
+\begin{twierdzenie}
+\label{tw:wlasnosci-wariancji}
+\begin{enumerate}
+  \item Jeżeli $\mathbb{E}X^2<\infty$, to $\mathbb{E}|X|<\infty$
+    i $\operatorname{Var}X<\infty$.
+  \item Wariancja jest nieujemna: $\operatorname{Var}X\geq0$.
+  \item Dla dowolnego $c\in\R$ mamy
+    $\operatorname{Var}(cX)=c^2\operatorname{Var}X$.
+  \item Dla dowolnego $b\in\R$ mamy
+    $\operatorname{Var}(X+b)=\operatorname{Var}X$.
+  \item Zachodzi równoważność
+    \[
+      \operatorname{Var}X=0
+      \quad\Longleftrightarrow\quad
+      \text{istnieje }c\in\R\text{ takie, że }\PP(X=c)=1.
+    \]
+\end{enumerate}
+W punktach~2--5 zakładamy istnienie skończonej wariancji.
+\end{twierdzenie}
+
+\begin{proof}
+\emph{1)} Dla każdego $t\in\R$ zachodzi $|t|\leq t^2+1$, skąd
+\[
+  \mathbb{E}|X|\leq\mathbb{E}X^2+1<\infty.
+\]
+Korzystając z $(a-b)^2\leq2a^2+2b^2$, dostajemy
+\[
+  \mathbb{E}(X-\mathbb{E}X)^2
+    \leq2\mathbb{E}X^2+2(\mathbb{E}X)^2<\infty.
+\]
+
+\emph{2)} Funkcja $(X-\mathbb{E}X)^2$ jest nieujemna,
+więc jej całka także jest nieujemna.
+
+\emph{3)} Z faktu~\ref{fakt:wariancja-drugi-moment} oraz liniowości wynika
+\[
+  \operatorname{Var}(cX)
+    =\mathbb{E}(cX)^2-(\mathbb{E}(cX))^2
+    =c^2\bigl(\mathbb{E}X^2-(\mathbb{E}X)^2\bigr)
+    =c^2\operatorname{Var}X.
+\]
+
+\emph{4)} Ponieważ $\mathbb{E}(X+b)=\mathbb{E}X+b$, mamy
+\[
+  \operatorname{Var}(X+b)
+    =\mathbb{E}\bigl(X+b-(\mathbb{E}X+b)\bigr)^2
+    =\operatorname{Var}X.
+\]
+
+\emph{5)} Całka funkcji nieujemnej jest równa zeru dokładnie wtedy,
+gdy funkcja jest równa zeru prawie wszędzie. Zatem
+\begin{align*}
+  \operatorname{Var}X=0
+    &\quad\Longleftrightarrow\quad
+      (X-\mathbb{E}X)^2=0\text{ prawie na pewno}\\
+    &\quad\Longleftrightarrow\quad
+      X=\mathbb{E}X\text{ prawie na pewno}.
+\end{align*}
+W drugą stronę, jeżeli $X=c$ prawie na pewno, to $\mathbb{E}X=c$
+oraz $\operatorname{Var}X=\mathbb{E}(X-c)^2=0$.
+\end{proof}
+
+\section{Momenty wyższych rzędów}
+\label{sec:momenty}
+
+\begin{definicja}
+Dla ustalonego $a\in\R$ oraz $p>0$ liczbę
+\[
+  \mathbb{E}|X-a|^p
+\]
+nazywamy \emph{momentem absolutnym rzędu $p$ względem $a$}, o ile
+jest skończona. Dla całkowitego $n\geq1$ \emph{momentem zwykłym
+rzędu $n$ względem $a$} nazywamy
+\[
+  \mathbb{E}(X-a)^n,
+\]
+przy założeniu $\mathbb{E}|X-a|^n<\infty$.
+\end{definicja}
+
+Dla $a=0$ otrzymujemy momenty względem zera; w szczególności
+$\mathbb{E}X^n$ to $n$-ty moment zwykły. Jeżeli $\mathbb{E}|X|<\infty$
+i przyjmiemy $a=\mathbb{E}X$, to otrzymujemy \emph{momenty centralne}:
+\[
+  D^nX=\mathbb{E}(X-\mathbb{E}X)^n,
+  \qquad\text{o ile }\mathbb{E}|X-\mathbb{E}X|^n<\infty.
+\]
+Wariancja jest drugim momentem centralnym.
+
+\begin{definicja}
+Pierwiastek z wariancji nazywamy \emph{odchyleniem standardowym}
+zmiennej losowej $X$ i oznaczamy
+\[
+  \sigma_X=\sqrt{\operatorname{Var}X}.
+\]
+\end{definicja}
+
+\begin{przyklad}[Momenty i wariancja rozkładu wykładniczego]
+\label{przykl:momenty-wykladnicze}
+Niech $X\sim\operatorname{Exp}(\lambda)$, gdzie $\lambda>0$.
+Podstawiając $u=\lambda x$ i korzystając z funkcji gamma, obliczamy
+\begin{align*}
+  \mathbb{E}X
+    &=\lambda\int_0^\infty x e^{-\lambda x}\,dx
+      =\frac{1}{\lambda}\int_0^\infty u e^{-u}\,du
+      =\frac{\Gamma(2)}{\lambda}=\frac{1}{\lambda},\\
+  \mathbb{E}X^2
+    &=\lambda\int_0^\infty x^2 e^{-\lambda x}\,dx
+      =\frac{1}{\lambda^2}\int_0^\infty u^2 e^{-u}\,du
+      =\frac{2}{\lambda^2}.
+\end{align*}
+Wobec tego
+\[
+  \operatorname{Var}X
+    =\frac{2}{\lambda^2}-\left(\frac{1}{\lambda}\right)^2
+    =\frac{1}{\lambda^2},
+  \qquad \sigma_X=\frac{1}{\lambda}.
+\]
+\end{przyklad}
+
+Na rysunku~\ref{rys:rozproszenie-wokol-sredniej} zilustrowano rozkłady
+o tej samej średniej i różnych odchyleniach standardowych.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.76\textwidth]{rozproszenie-wokol-sredniej.pdf}
+  \caption{Gęstości rozkładów normalnych o wspólnej średniej $m$.
+    Większemu odchyleniu standardowemu odpowiada szersza krzywa.}
+  \label{rys:rozproszenie-wokol-sredniej}
+\end{figure}
+
+\section{Wartość oczekiwana a ogon rozkładu}
+\label{sec:wartosc-oczekiwana-ogon}
+
+\begin{twierdzenie}[O zamianie kolejności całkowania]
+\label{tw:tonelli-fubini}
+Niech $(S,\mathcal{S},\mu)$ i $(T,\mathcal{T},\nu)$ będą przestrzeniami
+z miarami $\sigma$-skończonymi, a $h$ funkcją mierzalną na przestrzeni
+produktowej $S\times T$. Jeżeli $h\geq0$, to
+\[
+  \int_T\left(\int_S h(s,t)\,d\mu(s)\right)d\nu(t)
+  =\int_S\left(\int_T h(s,t)\,d\nu(t)\right)d\mu(s).
+\]
+Jest to twierdzenie Tonellego; całki mogą być nieskończone.
+Ta sama równość zachodzi dla funkcji $h$ całkowalnej względem
+$\mu\otimes\nu$ (twierdzenie Fubiniego).
+\end{twierdzenie}
+
+\begin{fakt}
+\label{fakt:wartosc-oczekiwana-ogon}
+Jeżeli $X$ jest nieujemną zmienną losową, to
+\[
+  \mathbb{E}X=\int_0^\infty\PP(X>t)\,dt.
+\]
+Równość obowiązuje także wtedy, gdy obie strony są równe $+\infty$.
+\end{fakt}
+\begin{proof}
+Dla $t\geq0$ mamy
+\[
+  \PP(X>t)=\mu_X((t,\infty))
+    =\int_\R\mathbf{1}_{(t,\infty)}(x)\,d\mu_X(x).
+\]
+Funkcja $(x,t)\mapsto\mathbf{1}_{\{x>t\}}$ jest mierzalna i nieujemna,
+więc na mocy twierdzenia~\ref{tw:tonelli-fubini} możemy zmienić
+kolejność całkowania:
+\begin{align*}
+  \int_0^\infty\PP(X>t)\,dt
+    &=\int_\R\left(\int_0^\infty
+        \mathbf{1}_{(t,\infty)}(x)\,dt\right)d\mu_X(x)\\
+    &=\int_{(0,\infty)}\left(\int_0^x dt\right)d\mu_X(x)
+      =\int_{(0,\infty)}x\,d\mu_X(x)
+      =\mathbb{E}X.
+\end{align*}
+W ostatnim kroku używamy nieujemności $X$ i wzoru na całkowanie
+względem jej rozkładu.
+\end{proof}

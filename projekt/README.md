@@ -76,6 +76,10 @@ losowych i jego dowodu. Następnie obejmuje rozkłady zmiennych losowych
 oraz przykłady rozkładów dyskretnych.
 Wykład 6 zaczyna się od kryterium niezależności zmiennych dyskretnych.
 Dalej omawia rozkłady absolutnie ciągłe oraz dystrybuanty.
+Wykład 7 zaczyna się od jednoznaczności rozkładu wyznaczonego przez
+dystrybuantę i obejmuje też jej związek z gęstością oraz wartość oczekiwaną.
+Wykład 8 zaczyna się od dowodu twierdzenia o całkowaniu względem rozkładu.
+Dalej obejmuje przykłady, wariancję, momenty i średnią przez ogon rozkładu.
 
 ## Formatowanie
 

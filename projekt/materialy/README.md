@@ -232,6 +232,51 @@ Dla twierdzenia Lebesgue'a użyto nazwy „zbieżność zdominowana”, zgodnej
 z założeniem o całkowalnej zmiennej dominującej. Przy całkowaniu względem
 rozkładu doprecyzowano warunki istnienia całki.
 
+## 2026-11-23: wykład 8
+
+Oryginalne pliki HEIC zachowano bez zmian w `2026-11-23/`.
+Kolejność materiału ustalono według treści tablic: IMG_7213--IMG_7229.
+Kopie JPEG do odczytu pozostają wyłącznie w ignorowanym katalogu roboczym.
+
+| Zdjęcie | Treść |
+| --- | --- |
+| `IMG_7213.HEIC`, `IMG_7214.HEIC` | Dowód wzoru na całkowanie względem rozkładu: indykatory i funkcje proste. |
+| `IMG_7215.HEIC`, `IMG_7216.HEIC` | Przejście do funkcji nieujemnych i rzeczywistych; przypadek nieistnienia całki. |
+| `IMG_7217.HEIC` | Zależność wartości oczekiwanej od rozkładu, przypomnienie wzoru dyskretnego i średnia Poissona. |
+| `IMG_7218.HEIC` | Uzasadnienie wzoru na wartość oczekiwaną przez gęstość. |
+| `IMG_7219.HEIC` | Średnie pole koła o promieniu wykładniczym. |
+| `IMG_7220.HEIC`, `IMG_7221.HEIC` | Definicja wariancji i wzór przez drugi moment, wraz z dowodem. |
+| `IMG_7222.HEIC`, `IMG_7223.HEIC`, `IMG_7224.HEIC` | Nierówność dla średniej, pięć własności wariancji i ich dowody. |
+| `IMG_7225.HEIC`, `IMG_7226.HEIC` | Momenty absolutne, zwykłe i centralne; odchylenie standardowe. |
+| `IMG_7227.HEIC` | Dwa pierwsze momenty i wariancja rozkładu wykładniczego; szkic rozproszenia. |
+| `IMG_7228.HEIC` | Zamiana kolejności całkowania. |
+| `IMG_7229.HEIC` | Wzór na średnią nieujemnej zmiennej przez ogon rozkładu, wraz z dowodem. |
+
+Uwagi do transkrypcji:
+
+- Nie powtórzono twierdzenia o całkowaniu względem rozkładu ani zapisanych
+  już wniosków dla rozkładu dyskretnego i absolutnie ciągłego. Wykład 8
+  zaczyna się od dowodu twierdzenia 6.2, z jawnym odwołaniem do niego.
+- W aproksymacji funkcjami prostymi przyjęto zbieżność punktową na całej
+  prostej. Sama zbieżność prawie wszędzie względem miary Lebesgue'a nie
+  wystarczałaby dla dowolnego rozkładu mu_X, który może mieć atomy.
+- Przy rozszerzonych wartościach oczekiwanych rozróżniono nieskończoność
+  jednej części od nieokreślonej różnicy nieskończoności obu części.
+- W nierówności z IMG_7222 dodano wartość bezwzględną:
+  |E X| <= sqrt(E X^2). Wynika ona z widocznej poprzedzającej nierówności
+  (E X)^2 <= E X^2.
+- Przed rozwinięciem kwadratu w dowodzie wzoru na wariancję sprawdzono
+  całkowalność X^2. Zachowano definicję skończonej wariancji z tablicy.
+- Dla momentu absolutnego dopuszczono p > 0; dla momentu zwykłego
+  zapisano rząd całkowity n >= 1, aby (X-a)^n był rzeczywisty także dla X < a.
+- Skrótowe twierdzenie z IMG_7228 uzupełniono o mierzalność względem
+  sigma-ciała produktowego, sigma-skończoność miar i warunek nieujemności
+  (Tonelli) lub całkowalności (Fubini). W dowodzie z IMG_7229 potrzebny
+  jest przypadek Tonellego, który dopuszcza nieskończoną średnią.
+- Szkic rozproszenia z IMG_7227 odtworzono osobno w
+  `grafika/rozproszenie-wokol-sredniej.tex` jako trzy gęstości normalne
+  o wspólnej średniej. Wartości odchyleń służą jedynie ilustracji szkicu.
+
 ## Granice wykładów
 
 Wykład 1 obejmuje dotychczasowy materiał i stwierdzenia wszystkich siedmiu
@@ -260,3 +305,7 @@ Dalej obejmuje rozkłady absolutnie ciągłe, dystrybuanty i ich własności.
 Wykład 7 zaczyna się od twierdzenia o jednoznaczności rozkładu
 wyznaczonego przez dystrybuantę. Obejmuje również związek dystrybuanty
 z gęstością oraz wartość oczekiwaną.
+
+Wykład 8 zaczyna się od dowodu twierdzenia o całkowaniu względem rozkładu.
+Obejmuje przykłady wartości oczekiwanej, wariancję i jej własności,
+momenty, odchylenie standardowe oraz wzór na średnią przez ogon rozkładu.

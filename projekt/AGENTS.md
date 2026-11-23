@@ -64,6 +64,10 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
   zmiennych losowych; dalej obejmuje rozkłady zmiennych losowych i rozkłady dyskretne.
   Wykład 6 zaczyna się przed kryterium niezależności zmiennych dyskretnych.
   Dalej obejmuje rozkłady absolutnie ciągłe oraz dystrybuanty.
+  Wykład 7 zaczyna się od jednoznaczności rozkładu wyznaczonego przez
+  dystrybuantę; obejmuje też jej związek z gęstością i wartość oczekiwaną.
+  Wykład 8 zaczyna się od dowodu twierdzenia o całkowaniu względem rozkładu;
+  dalej obejmuje przykłady, wariancję, momenty i średnią przez ogon rozkładu.
 - Definicje, przykłady, twierdzenia, fakty, lematy, wnioski i uwagi mają osobne
   liczniki ciągłe przez cały rozdział, resetowane wyłącznie przy `\chapter`.
   Sekcje i podsekcje nie resetują liczników. Numer ma postać `rozdział.numer`,

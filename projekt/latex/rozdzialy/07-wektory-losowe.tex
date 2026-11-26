@@ -1,0 +1,113 @@
+% Dalsza część wykładu 9: image00013--image00016.
+\chapter{Wektory losowe}
+\label{chap:wektory-losowe}
+
+\section{Dystrybuanta wektora losowego}
+\label{sec:dystrybuanta-wektora}
+
+\begin{definicja}
+Niech $X=(X_1,\ldots,X_n)\colon\Omega\to\R^n$ będzie wektorem losowym.
+Funkcję $F_X\colon\R^n\to[0,1]$ określoną wzorem
+\[
+  F_X(t_1,\ldots,t_n)=\PP(X_1\leq t_1,\ldots,X_n\leq t_n)
+\]
+nazywamy \emph{dystrybuantą wektora $X$}.
+\end{definicja}
+
+\begin{fakt}[Własności dystrybuanty]
+\begin{enumerate}
+  \item $F_X$ jest niemalejąca względem każdej zmiennej z osobna,
+    przy ustalonych pozostałych argumentach.
+  \item $F_X$ jest prawostronnie ciągła względem każdej zmiennej
+    z osobna. Dla każdej współrzędnej zachodzi
+    \[
+      \lim_{s\downarrow t_i}F_X(t_1,\ldots,t_{i-1},s,t_{i+1},\ldots,t_n)
+        =F_X(t_1,\ldots,t_n).
+    \]
+  \item Zachodzą granice
+    \[
+      \lim_{\substack{t_1\to-\infty\\\cdots\\t_n\to-\infty}}
+        F_X(t_1,\ldots,t_n)=0,
+      \qquad
+      \lim_{\substack{t_1\to+\infty\\\cdots\\t_n\to+\infty}}
+        F_X(t_1,\ldots,t_n)=1.
+    \]
+\end{enumerate}
+\end{fakt}
+
+\section{Rozkład łączny i rozkłady brzegowe}
+\label{sec:rozklady-brzegowe}
+
+Rozkład $\mu_X$ wektora $X=(X_1,\ldots,X_n)$, określony
+w definicji~\ref{def:rozklad-zmiennej-losowej}, nazywamy
+\emph{rozkładem łącznym} jego współrzędnych.
+
+\begin{definicja}
+Rozkłady współrzędnych $X_1,\ldots,X_n$ nazywamy
+\emph{rozkładami brzegowymi}. Dla $B\in\B(\R)$ i $i\in\{1,\ldots,n\}$
+zachodzi
+\begin{align*}
+  \mu_{X_i}(B)
+    &=\PP(X_i\in B)\\
+    &=\PP(X_1\in\R,\ldots,X_{i-1}\in\R,X_i\in B,
+                         X_{i+1}\in\R,\ldots,X_n\in\R)\\
+    &=\mu_X\bigl(\R^{i-1}\times B\times\R^{n-i}\bigr).
+\end{align*}
+Zbiór $B$ występuje na $i$-tej pozycji; dla skrajnych indeksów pomijamy
+nieobecne czynniki.
+\end{definicja}
+
+Rozkład łączny wyznacza zatem wszystkie rozkłady brzegowe.
+
+\begin{przyklad}[Te same rozkłady brzegowe, różne rozkłady łączne]
+\label{przykl:brzegowe-nie-wyznaczaja-lacznego}
+Niech $X=(X_1,X_2)$ ma rozkład zadany przez
+\[
+  \PP\bigl(X=(1,1)\bigr)=\frac12,
+  \qquad
+  \PP\bigl(X=(1,2)\bigr)=\PP\bigl(X=(2,1)\bigr)=\frac14.
+\]
+Pozostałe punkty mają masę zero. Rozkład przedstawiono
+na rysunku~\ref{rys:rozklad-laczny-trzy-punkty} i w tabeli:
+\[
+  \renewcommand{\arraystretch}{1.5}
+  \begin{array}{c|cc|c}
+    X_2\backslash X_1 & 1 & 2 & \mu_{X_2}\\ \hline
+    1 & \frac12 & \frac14 & \frac34\\
+    2 & \frac14 & 0 & \frac14\\ \hline
+    \mu_{X_1} & \frac34 & \frac14 & 1
+  \end{array}
+\]
+Sumując masy w kolumnach, otrzymujemy
+\begin{align*}
+  \PP(X_1=1)
+    &=\PP(X_1=1,X_2=1)+\PP(X_1=1,X_2=2)
+      =\frac12+\frac14=\frac34,\\
+  \PP(X_1=2)
+    &=\PP(X_1=2,X_2=1)+\PP(X_1=2,X_2=2)
+      =\frac14+0=\frac14.
+\end{align*}
+Analogicznie, sumując masy w wierszach, dostajemy
+$\PP(X_2=1)=3/4$ oraz $\PP(X_2=2)=1/4$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.43\textwidth]{rozklad-laczny-trzy-punkty.pdf}
+  \caption{Masy rozkładu łącznego skupionego na trzech punktach.}
+  \label{rys:rozklad-laczny-trzy-punkty}
+\end{figure}
+
+Rozważmy teraz wektor $Y=(Y_1,Y_2)$ o rozkładzie
+\[
+  \renewcommand{\arraystretch}{1.5}
+  \begin{array}{c|cc|c}
+    Y_2\backslash Y_1 & 1 & 2 & \mu_{Y_2}\\ \hline
+    1 & \frac58 & \frac18 & \frac34\\
+    2 & \frac18 & \frac18 & \frac14\\ \hline
+    \mu_{Y_1} & \frac34 & \frac14 & 1
+  \end{array}
+\]
+Wektory $X$ i $Y$ mają te same rozkłady brzegowe, lecz różne rozkłady
+łączne: na przykład $\PP(X=(2,2))=0$, a $\PP(Y=(2,2))=1/8$.
+Rozkłady brzegowe nie wyznaczają więc rozkładu łącznego.
+\end{przyklad}

@@ -277,6 +277,55 @@ Uwagi do transkrypcji:
   `grafika/rozproszenie-wokol-sredniej.tex` jako trzy gęstości normalne
   o wspólnej średniej. Wartości odchyleń służą jedynie ilustracji szkicu.
 
+## 2026-11-26: wykład 9
+
+Oryginalne pliki JPEG z katalogu tymczasowego skopiowano bez zmian
+do `2026-11-26/`. Zachowano kolejność numerów zdjęć.
+
+| Zdjęcie | Treść |
+| --- | --- |
+| `image00001.jpeg`, `image00002.jpeg` | Przestrzenie L^p i L^infinity, norma dla p >= 1 i zawieranie przestrzeni. |
+| `image00003.jpeg` | Definicja kowariancji i warunek całkowalności. |
+| `image00004.jpeg`, `image00005.jpeg` | Nierówność Schwarza, istnienie kowariancji dla zmiennych z L^2 i współczynnik korelacji. |
+| `image00006.jpeg` | Średnia iloczynu niezależnych zmiennych i początek indukcji miarowej. |
+| `image00007.jpeg` | Wzór na kowariancję przez średnią iloczynu i związek z wariancją, wraz z dowodem. |
+| `image00008.jpeg` | Nieskorelowanie a niezależność. |
+| `image00009.jpeg`, `image00010.jpeg` | Wariancja rozkładu dwumianowego; nierówność Markowa i dowód. |
+| `image00011.jpeg` | Uogólniona nierówność Markowa i oszacowanie przez moment absolutny. |
+| `image00012.jpeg` | Nierówność Czebyszewa. |
+| `image00013.jpeg` | Przypomnienie wektora losowego i definicja jego dystrybuanty. |
+| `image00014.jpeg` | Monotoniczność, prawostronna ciągłość i granice dystrybuanty wielowymiarowej. |
+| `image00015.jpeg` | Rozkład wektora i rozkłady brzegowe. |
+| `image00016.jpeg` | Rozkład łączny, obliczanie rozkładów brzegowych i dwa różne rozkłady łączne o tych samych brzegowych. |
+
+Uwagi do transkrypcji:
+
+- Pominięto powtórzenia z nakładających się fotografii oraz przypomnienie
+  definicji wektora losowego i ogólnej definicji jego rozkładu. Przy nazwie
+  „rozkład łączny” podano odwołanie do istniejącej definicji.
+- Utożsamiono zmienne równe prawie na pewno, aby zapis dla p >= 1 był normą.
+  Ograniczoność w L^infinity rozumiana jest prawie na pewno, zgodnie
+  z warunkiem zapisanym na drugim zdjęciu.
+- Kowariancję określono jako liczbę skończoną przy całkowalności bezwzględnej
+  iloczynu scentrowanych zmiennych. Dla L^2 warunek wykazano przez Schwarza.
+- Na zdjęciu 6 zapisano pierwszy krok indukcji miarowej dla indykatorów.
+  Zachowano szkic dowodu, dopowiadając jego standardowe przejścia do funkcji
+  prostych, nieujemnych oraz części dodatniej i ujemnej. Jawnie zaznaczono
+  wynikającą z niezależności całkowalność iloczynu.
+- We wszystkich wersjach nierówności Markowa ujednolicono próg do >=;
+  ten sam dowód działa również dla widocznego na zdjęciu 10 progu >.
+  Dla funkcji g dopisano mierzalność borelowską, potrzebną do określenia g(X).
+- W nierówności Czebyszewa na zdjęciu 12 widnieje X w L^1. W skrypcie
+  przyjęto X w L^2, co zapewnia skończoną wariancję zgodnie z wcześniejszą
+  definicją. Samo L^1 nie zapewnia skończoności prawej strony.
+- Granice dystrybuanty zapisano przy jednoczesnym dążeniu wszystkich
+  współrzędnych do odpowiedniej nieskończoności, jak na tablicy.
+- Drugą tabelę ze zdjęcia 16 oznaczono przez Y, aby odróżnić ją od
+  pierwszego wektora X. Zachowano masy 5/8, 1/8, 1/8, 1/8 i oba brzegi
+  (3/4, 1/4). Pierwszy rozkład ma masy 1/2, 1/4, 1/4, 0.
+- Rysunek trzech atomów odtworzono jako osobne edytowalne źródło
+  `grafika/rozklad-laczny-trzy-punkty.tex`.
+
 ## Granice wykładów
 
 Wykład 1 obejmuje dotychczasowy materiał i stwierdzenia wszystkich siedmiu
@@ -309,3 +358,8 @@ z gęstością oraz wartość oczekiwaną.
 Wykład 8 zaczyna się od dowodu twierdzenia o całkowaniu względem rozkładu.
 Obejmuje przykłady wartości oczekiwanej, wariancję i jej własności,
 momenty, odchylenie standardowe oraz wzór na średnią przez ogon rozkładu.
+
+Wykład 9 zaczyna się od przestrzeni L^p. Obejmuje kowariancję i korelację,
+średnią iloczynu zmiennych niezależnych, wariancję rozkładu dwumianowego,
+nierówności Markowa i Czebyszewa, dystrybuantę wektora losowego
+oraz rozkład łączny i rozkłady brzegowe.

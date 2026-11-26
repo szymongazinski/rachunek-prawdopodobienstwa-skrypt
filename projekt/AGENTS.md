@@ -68,6 +68,9 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
   dystrybuantę; obejmuje też jej związek z gęstością i wartość oczekiwaną.
   Wykład 8 zaczyna się od dowodu twierdzenia o całkowaniu względem rozkładu;
   dalej obejmuje przykłady, wariancję, momenty i średnią przez ogon rozkładu.
+  Wykład 9 zaczyna się od przestrzeni L^p; obejmuje też kowariancję,
+  korelację, nierówności momentowe oraz dystrybuanty wektorów losowych
+  i rozkłady brzegowe.
 - Definicje, przykłady, twierdzenia, fakty, lematy, wnioski i uwagi mają osobne
   liczniki ciągłe przez cały rozdział, resetowane wyłącznie przy `\chapter`.
   Sekcje i podsekcje nie resetują liczników. Numer ma postać `rozdział.numer`,

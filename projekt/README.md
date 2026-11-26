@@ -80,6 +80,9 @@ Wykład 7 zaczyna się od jednoznaczności rozkładu wyznaczonego przez
 dystrybuantę i obejmuje też jej związek z gęstością oraz wartość oczekiwaną.
 Wykład 8 zaczyna się od dowodu twierdzenia o całkowaniu względem rozkładu.
 Dalej obejmuje przykłady, wariancję, momenty i średnią przez ogon rozkładu.
+Wykład 9 zaczyna się od przestrzeni L^p, a następnie obejmuje kowariancję,
+korelację, nierówności Markowa i Czebyszewa oraz dystrybuanty wektorów
+losowych i rozkłady brzegowe.
 
 ## Formatowanie
 

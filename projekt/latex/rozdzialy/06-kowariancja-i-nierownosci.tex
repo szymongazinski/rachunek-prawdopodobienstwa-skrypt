@@ -1,0 +1,224 @@
+% Wykład 9: image00001--image00012, w kolejności zdjęć.
+\poczatekwykladu{9}
+
+\section{Przestrzenie całkowalnych zmiennych losowych}
+\label{sec:przestrzenie-lp}
+
+\begin{definicja}
+Dla $p>0$ przez $L^p(\Omega)=L^p(\Omega,\F,\PP)$ oznaczamy przestrzeń
+zmiennych losowych $X$ spełniających warunek
+\[
+  \mathbb{E}|X|^p<\infty.
+\]
+Zmienne równe prawie na pewno utożsamiamy ze sobą.
+Dla $1\leq p<\infty$ przestrzeń $L^p(\Omega)$ jest unormowana normą
+\[
+  \|X\|_p=\bigl(\mathbb{E}|X|^p\bigr)^{1/p}.
+\]
+Przez $L^\infty(\Omega)=L^\infty(\Omega,\F,\PP)$ oznaczamy przestrzeń
+zmiennych losowych ograniczonych prawie na pewno, czyli
+\[
+  X\in L^\infty(\Omega)
+  \quad\Longleftrightarrow\quad
+  \text{istnieje }M\geq0\text{ takie, że }\PP(|X|\leq M)=1.
+\]
+\end{definicja}
+
+\begin{fakt}
+Ponieważ $\PP$ jest miarą skończoną, dla $0<p\leq q\leq\infty$ mamy
+\[
+  L^q(\Omega)\subseteq L^p(\Omega).
+\]
+\end{fakt}
+
+\section{Kowariancja i współczynnik korelacji}
+\label{sec:kowariancja}
+
+\begin{definicja}
+Niech $X,Y\in L^1(\Omega)$. Jeżeli
+$\mathbb{E}|(X-\mathbb{E}X)(Y-\mathbb{E}Y)|<\infty$, to liczbę
+\[
+  \operatorname{Cov}(X,Y)
+    =\mathbb{E}\bigl[(X-\mathbb{E}X)(Y-\mathbb{E}Y)\bigr]
+\]
+nazywamy \emph{kowariancją} zmiennych $X$ i $Y$.
+\end{definicja}
+
+\begin{uwaga}
+Jeżeli $X,Y\in L^2(\Omega)$, to ich kowariancja istnieje.
+Istotnie, z nierówności Schwarza otrzymujemy
+\[
+  \mathbb{E}|(X-\mathbb{E}X)(Y-\mathbb{E}Y)|
+    \leq\sqrt{\mathbb{E}|X-\mathbb{E}X|^2}
+          \sqrt{\mathbb{E}|Y-\mathbb{E}Y|^2}<\infty.
+\]
+W szczególności
+\begin{align*}
+  |\operatorname{Cov}(X,Y)|
+    &=\bigl|\mathbb{E}[(X-\mathbb{E}X)(Y-\mathbb{E}Y)]\bigr|\\
+    &\leq\sqrt{\operatorname{Var}X}\sqrt{\operatorname{Var}Y}.
+\end{align*}
+Jest to zastosowanie nierówności
+$|\langle f,g\rangle|\leq\|f\|_2\|g\|_2$ dla iloczynu skalarnego
+$\langle f,g\rangle=\int fg\,d\mu$ w rzeczywistej przestrzeni $L^2$.
+\end{uwaga}
+
+\begin{definicja}
+Niech $X,Y\in L^2(\Omega)$ oraz
+$\operatorname{Var}X>0$ i $\operatorname{Var}Y>0$.
+\emph{Współczynnikiem korelacji} nazywamy liczbę
+\[
+  \rho_{XY}=\frac{\operatorname{Cov}(X,Y)}
+    {\sqrt{\operatorname{Var}X}\sqrt{\operatorname{Var}Y}}.
+\]
+Z poprzedniej nierówności wynika, że $\rho_{XY}\in[-1,1]$.
+\end{definicja}
+
+\begin{twierdzenie}
+\label{tw:srednia-iloczynu-niezaleznych}
+Jeżeli $X,Y\in L^1(\Omega)$ są niezależne, to $XY\in L^1(\Omega)$ oraz
+\[
+  \mathbb{E}(XY)=\mathbb{E}X\,\mathbb{E}Y.
+\]
+\end{twierdzenie}
+\begin{proof}[Szkic dowodu (indukcja miarowa)]
+Zaczynamy od $X=\mathbf{1}_A$ i $Y=\mathbf{1}_B$, gdzie $A$ i $B$
+są niezależnymi zdarzeniami. Wówczas
+\begin{align*}
+  \mathbb{E}(XY)
+    &=\mathbb{E}(\mathbf{1}_A\mathbf{1}_B)
+      =\mathbb{E}\mathbf{1}_{A\cap B}=\PP(A\cap B)\\
+    &=\PP(A)\PP(B)
+      =\mathbb{E}\mathbf{1}_A\,\mathbb{E}\mathbf{1}_B
+      =\mathbb{E}X\,\mathbb{E}Y.
+\end{align*}
+Dalsze kroki indukcji polegają na przejściu do funkcji prostych
+niezależnych zmiennych przez liniowość, a następnie do funkcji
+nieujemnych przez zbieżność monotoniczną. Zastosowanie tego wyniku
+do $|X|$ i $|Y|$ daje
+$\mathbb{E}|XY|=\mathbb{E}|X|\,\mathbb{E}|Y|<\infty$.
+Rozkład na części dodatnie i ujemne kończy argument dla zmiennych
+całkowalnych.
+\end{proof}
+
+\begin{fakt}
+\label{fakt:kowariancja-iloczyn}
+Niech $X,Y\in L^1(\Omega)$.
+\begin{enumerate}
+  \item Jeżeli kowariancja istnieje, to
+    \[
+      \operatorname{Cov}(X,Y)=\mathbb{E}(XY)-\mathbb{E}X\,\mathbb{E}Y.
+    \]
+  \item Jeżeli $X\in L^2(\Omega)$, to
+    $\operatorname{Cov}(X,X)=\operatorname{Var}X$.
+\end{enumerate}
+\end{fakt}
+\begin{proof}
+Całkowalność iloczynu zmiennych scentrowanych i założenie
+$X,Y\in L^1$ zapewniają całkowalność $XY$. Rozwijając iloczyn, mamy
+\begin{align*}
+  \operatorname{Cov}(X,Y)
+    &=\mathbb{E}\bigl[XY-X\mathbb{E}Y-Y\mathbb{E}X
+                         +\mathbb{E}X\,\mathbb{E}Y\bigr]\\
+    &=\mathbb{E}(XY)-\mathbb{E}X\,\mathbb{E}Y
+      -\mathbb{E}X\,\mathbb{E}Y+\mathbb{E}X\,\mathbb{E}Y\\
+    &=\mathbb{E}(XY)-\mathbb{E}X\,\mathbb{E}Y.
+\end{align*}
+Drugi punkt wynika wprost z definicji wariancji i kowariancji.
+\end{proof}
+
+\begin{definicja}
+Jeżeli $\operatorname{Cov}(X,Y)=0$, to mówimy, że zmienne $X$ i $Y$
+są \emph{nieskorelowane}.
+\end{definicja}
+
+Z twierdzenia~\ref{tw:srednia-iloczynu-niezaleznych}
+i faktu~\ref{fakt:kowariancja-iloczyn} wynika, że niezależne zmienne
+$X,Y\in L^1(\Omega)$ są nieskorelowane. Implikacja odwrotna nie zachodzi.
+
+\begin{przyklad}[Wariancja rozkładu dwumianowego]
+Niech $X_1,\ldots,X_n$ będą niezależne i mają rozkład $B(1,p)$,
+gdzie $0\leq p\leq1$. Wówczas
+$S_n=X_1+\cdots+X_n\sim B(n,p)$.
+Ponieważ $X_i$ przyjmuje wartości $0$ i $1$, otrzymujemy
+\[
+  \mathbb{E}X_i=p,\qquad \mathbb{E}X_i^2=p.
+\]
+Dla $i\ne j$ niezależność daje
+$\mathbb{E}(X_iX_j)=\mathbb{E}X_i\,\mathbb{E}X_j=p^2$.
+Zatem $\mathbb{E}S_n=np$ oraz
+\begin{align*}
+  \mathbb{E}S_n^2
+    &=\mathbb{E}(X_1+\cdots+X_n)^2\\
+    &=\sum_{i=1}^n\mathbb{E}X_i^2
+      +2\sum_{1\leq i<j\leq n}\mathbb{E}(X_iX_j)\\
+    &=np+n(n-1)p^2.
+\end{align*}
+Korzystając z faktu~\ref{fakt:wariancja-drugi-moment}, obliczamy
+\begin{align*}
+  \operatorname{Var}S_n
+    &=np+n(n-1)p^2-n^2p^2\\
+    &=np-np^2=np(1-p)=npq,\qquad q=1-p.
+\end{align*}
+\end{przyklad}
+
+\section{Nierówności związane z momentami}
+\label{sec:nierownosci-momentowe}
+
+\begin{twierdzenie}[Nierówność Markowa]
+\label{tw:markow}
+Jeżeli $X\geq0$ prawie na pewno, to dla każdego $\varepsilon>0$
+\[
+  \PP(X\geq\varepsilon)\leq\frac{\mathbb{E}X}{\varepsilon}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Na zbiorze $\{X\geq\varepsilon\}$ mamy $1\leq X/\varepsilon$, więc
+\begin{align*}
+  \PP(X\geq\varepsilon)
+    &=\int_{\{X\geq\varepsilon\}}1\,d\PP
+      \leq\frac{1}{\varepsilon}
+              \int_{\{X\geq\varepsilon\}}X\,d\PP\\
+    &\leq\frac{1}{\varepsilon}\int_\Omega X\,d\PP
+      =\frac{\mathbb{E}X}{\varepsilon}.
+\end{align*}
+Nierówność pozostaje prawdziwa, gdy $\mathbb{E}X=+\infty$.
+\end{proof}
+
+\begin{twierdzenie}[Uogólniona nierówność Markowa]
+\label{tw:markow-uogolniony}
+Niech $g$ będzie nieujemną, borelowską i niemalejącą funkcją
+na przedziale zawierającym wartości zmiennej losowej $X$ oraz punkt $a$.
+Jeżeli $g(a)>0$, to
+\[
+  \PP(X\geq a)\leq\frac{\mathbb{E}g(X)}{g(a)}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z monotoniczności $g$ wynika zawieranie
+$\{X\geq a\}\subseteq\{g(X)\geq g(a)\}$.
+Stosujemy twierdzenie~\ref{tw:markow} do nieujemnej zmiennej $g(X)$
+z progiem $g(a)$.
+\end{proof}
+
+\begin{przyklad}[Oszacowanie przez moment absolutny]
+Biorąc $g(x)=x^p$ na $[0,\infty)$, gdzie $p>0$, i stosując poprzednie
+twierdzenie do $|X|$, dla $a>0$ otrzymujemy
+\[
+  \PP(|X|\geq a)\leq\frac{\mathbb{E}|X|^p}{a^p}.
+\]
+\end{przyklad}
+
+\begin{twierdzenie}[Nierówność Czebyszewa]
+\label{tw:czebyszew}
+Jeżeli $X\in L^2(\Omega)$, to dla każdego $a>0$ zachodzi
+\[
+  \PP\bigl(|X-\mathbb{E}X|\geq a\bigr)
+    \leq\frac{\mathbb{E}|X-\mathbb{E}X|^2}{a^2}
+    =\frac{\operatorname{Var}X}{a^2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Stosujemy oszacowanie przez moment absolutny dla $p=2$
+do zmiennej $X-\mathbb{E}X$.
+\end{proof}

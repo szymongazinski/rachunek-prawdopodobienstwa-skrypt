@@ -83,6 +83,10 @@ Dalej obejmuje przykłady, wariancję, momenty i średnią przez ogon rozkładu.
 Wykład 9 zaczyna się od przestrzeni L^p, a następnie obejmuje kowariancję,
 korelację, nierówności Markowa i Czebyszewa oraz dystrybuanty wektorów
 losowych i rozkłady brzegowe.
+Wykład 10 zaczyna się od dalszego ciągu przykładu o rozkładach brzegowych
+i niezależności. Dalej obejmuje kryteria niezależności, dyskretne
+i absolutnie ciągłe rozkłady wektorów, gęstości brzegowe, wartość oczekiwaną
+funkcji wektora, splot i zmianę zmiennych w gęstości.
 
 ## Formatowanie
 

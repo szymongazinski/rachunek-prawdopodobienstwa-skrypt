@@ -1,0 +1,252 @@
+% Wykład 10: IMG_7276--IMG_7286, w kolejności zdjęć.
+\poczatekwykladu{10}
+
+\section{Niezależność współrzędnych a rozkład łączny}
+\label{sec:niezaleznosc-rozklad-laczny}
+
+\begin{przyklad}[Dalszy ciąg przykładu z rozkładami brzegowymi]
+W przykładzie~\ref{przykl:brzegowe-nie-wyznaczaja-lacznego} obie współrzędne
+wektora $X$ przyjmują wartości $1$ i $2$ z prawdopodobieństwami
+odpowiednio $3/4$ i $1/4$. Nie są jednak niezależne, ponieważ
+\[
+  \PP(X_1=2,X_2=2)=0\ne\frac1{16}=\PP(X_1=2)\PP(X_2=2).
+\]
+Jeżeli zmienne $U$ i $V$ są niezależne, to dla dowolnych $A,B\in\B(\R)$
+\begin{align*}
+  \mu_{(U,V)}(A\times B)
+    &=\PP(U\in A,V\in B)\\
+    &=\PP(U\in A)\PP(V\in B)=\mu_U(A)\mu_V(B).
+\end{align*}
+Zatem przy niezależności rozkłady brzegowe wyznaczają rozkład łączny.
+Dla brzegów takich jak w poprzednim przykładzie otrzymujemy tabelę
+\[
+  \renewcommand{\arraystretch}{1.5}
+  \begin{array}{c|cc|c}
+    V\backslash U & 1 & 2 & \mu_V\\ \hline
+    1 & \frac9{16} & \frac3{16} & \frac34\\
+    2 & \frac3{16} & \frac1{16} & \frac14\\ \hline
+    \mu_U & \frac34 & \frac14 & 1
+  \end{array}
+\]
+\end{przyklad}
+
+\begin{twierdzenie}[Kryteria niezależności]
+\label{tw:kryteria-niezaleznosci-wektor}
+Niech $X_1,\ldots,X_n$ będą zmiennymi losowymi oraz $X=(X_1,\ldots,X_n)$.
+Następujące warunki są równoważne:
+\begin{enumerate}[label=\alph*)]
+  \item $X_1,\ldots,X_n$ są niezależne.
+  \item Dla dowolnych zbiorów $B_1,\ldots,B_n\in\B(\R)$ zdarzenia
+    $\{X_1\in B_1\},\ldots,\{X_n\in B_n\}$ są niezależne.
+  \item Rozkład łączny jest miarą produktową:
+    \[
+      \mu_X=\mu_{X_1}\otimes\cdots\otimes\mu_{X_n},
+    \]
+    czyli dla dowolnych $B_1,\ldots,B_n\in\B(\R)$
+    \[
+      \mu_X(B_1\times\cdots\times B_n)
+        =\prod_{i=1}^n\mu_{X_i}(B_i).
+    \]
+  \item Dla każdego $(t_1,\ldots,t_n)\in\R^n$ zachodzi
+    \[
+      F_X(t_1,\ldots,t_n)=\prod_{i=1}^n F_{X_i}(t_i).
+    \]
+\end{enumerate}
+\end{twierdzenie}
+
+\begin{wniosek}[Kryterium przez gęstości]
+\label{wn:niezaleznosc-przez-gestosci}
+Załóżmy, że $X_1,\ldots,X_n$ mają rozkłady absolutnie ciągłe
+z gęstościami $f_{X_1},\ldots,f_{X_n}$.
+Zmienne te są niezależne wtedy i tylko wtedy, gdy ich rozkład łączny
+jest absolutnie ciągły i ma gęstość spełniającą
+\[
+  f_X(x_1,\ldots,x_n)=\prod_{i=1}^n f_{X_i}(x_i)
+  \quad\text{dla prawie każdego }(x_1,\ldots,x_n)\in\R^n.
+\]
+Prawie wszędzie rozumiemy względem $n$-wymiarowej miary Lebesgue'a.
+\end{wniosek}
+
+\begin{twierdzenie}[Dystrybuanta wektora wyznacza rozkład]
+\label{tw:dystrybuanta-wektora-wyznacza-rozklad}
+Dystrybuanta $F_X$ jednoznacznie wyznacza rozkład $\mu_X$ wektora losowego.
+\end{twierdzenie}
+\begin{proof}[Uzasadnienie]
+Dowód jest analogiczny do dowodu
+twierdzenia~\ref{tw:dystrybuanta-wyznacza-rozklad} dla $n=1$.
+Zamiast półprostych rozważamy $\pi$-układ prostokątów
+$(-\infty,t_1]\times\cdots\times(-\infty,t_n]$, który generuje $\B(\R^n)$.
+\end{proof}
+
+\section{Rozkłady dyskretne i absolutnie ciągłe}
+\label{sec:typy-rozkladow-wektorow}
+
+\begin{definicja}
+Rozkład wektora $X=(X_1,\ldots,X_n)$ nazywamy \emph{dyskretnym},
+jeżeli istnieje co najwyżej przeliczalny zbiór różnych punktów
+$S=\{z_i:i\in I\}\subseteq\R^n$ taki, że
+\[
+  p_i=\PP(X=z_i)>0\quad(i\in I),
+  \qquad \sum_{i\in I}p_i=1.
+\]
+\end{definicja}
+
+\begin{fakt}
+Jeżeli wektor $X=(X_1,\ldots,X_n)$ ma rozkład dyskretny, to każda
+ze zmiennych $X_i$ ma rozkład dyskretny.
+\end{fakt}
+\noindent\emph{Ćwiczenie.} Czy dyskretność wszystkich rozkładów brzegowych
+pociąga za sobą dyskretność rozkładu łącznego?
+
+\begin{definicja}
+\label{def:gestosc-wektora}
+Wektor $(X,Y)$ ma \emph{rozkład absolutnie ciągły} na $\R^2$, jeżeli
+istnieje nieujemna funkcja borelowska $f_{(X,Y)}\colon\R^2\to[0,\infty)$
+taka, że dla każdego $A\in\B(\R^2)$
+\[
+  \PP((X,Y)\in A)=\mu_{(X,Y)}(A)
+    =\int_A f_{(X,Y)}(x,y)\,dx\,dy
+    =\int_A f_{(X,Y)}\,d\lambda_2,
+\]
+gdzie $\lambda_2$ oznacza miarę Lebesgue'a na $\R^2$.
+Funkcję $f_{(X,Y)}$ nazywamy \emph{gęstością rozkładu łącznego}.
+Analogicznie określamy gęstość $f_X$ wektora $X$ o wartościach w $\R^n$,
+zastępując $\lambda_2$ przez $n$-wymiarową miarę Lebesgue'a $\lambda_n$.
+\end{definicja}
+
+\begin{fakt}[Gęstości rozkładów brzegowych]
+\label{fakt:gestosci-brzegowe}
+Jeżeli $(X,Y)$ ma rozkład absolutnie ciągły z gęstością $f_{(X,Y)}$,
+to jego rozkłady brzegowe są absolutnie ciągłe. Ich gęstości mają postać
+\[
+  f_X(x)=\int_\R f_{(X,Y)}(x,y)\,dy,
+  \qquad
+  f_Y(y)=\int_\R f_{(X,Y)}(x,y)\,dx.
+\]
+Wzory obowiązują prawie wszędzie; wartości na zbiorach miary zero
+można zmienić.
+\end{fakt}
+\begin{proof}
+Dla $A\in\B(\R)$, korzystając z twierdzenia Tonellego, otrzymujemy
+\begin{align*}
+  \PP(X\in A)
+    &=\PP(X\in A,Y\in\R)
+      =\int_{A\times\R}f_{(X,Y)}(x,y)\,dx\,dy\\
+    &=\int_A\left(\int_\R f_{(X,Y)}(x,y)\,dy\right)dx.
+\end{align*}
+Zatem funkcja w nawiasie jest gęstością $X$.
+Analogicznie, dla $B\in\B(\R)$,
+\[
+  \PP(Y\in B)
+    =\int_B\left(\int_\R f_{(X,Y)}(x,y)\,dx\right)dy,
+\]
+co daje wzór na $f_Y$.
+\end{proof}
+
+\section{Wartość oczekiwana funkcji wektora}
+\label{sec:srednia-funkcji-wektora}
+
+\begin{twierdzenie}
+\label{tw:calkowanie-wzgledem-rozkladu-wektora}
+Niech $X=(X_1,\ldots,X_n)$ będzie wektorem losowym, a $h\colon\R^n\to\R$
+funkcją borelowską. Jeżeli $\mathbb{E}|h(X)|<\infty$, to
+\[
+  \mathbb{E}h(X_1,\ldots,X_n)
+    =\int_{\R^n}h(x_1,\ldots,x_n)\,d\mu_X(x_1,\ldots,x_n).
+\]
+Dla $h\geq0$ równość zachodzi również z możliwością wartości $+\infty$.
+\end{twierdzenie}
+\begin{proof}[Uzasadnienie]
+Dowód jest analogiczny do przypadku $n=1$
+(twierdzenie~\ref{tw:calkowanie-wzgledem-rozkladu}): zaczynamy od
+indykatorów zbiorów borelowskich, następnie przechodzimy do funkcji prostych,
+nieujemnych oraz części dodatniej i ujemnej.
+\end{proof}
+
+\begin{uwaga}
+Dla rozkładu dyskretnego pary $(X,Y)$, o masach
+$p_i=\PP((X,Y)=(x_i,y_i))$, mamy
+\[
+  \mathbb{E}h(X,Y)=\sum_i h(x_i,y_i)p_i.
+\]
+Dla rozkładu absolutnie ciągłego otrzymujemy natomiast
+\[
+  \mathbb{E}h(X,Y)=\int_{\R^2}h(x,y)f_{(X,Y)}(x,y)\,dx\,dy.
+\]
+W obu wzorach zakładamy całkowalność $h(X,Y)$ albo nieujemność $h$.
+\end{uwaga}
+
+\begin{przyklad}[Średnia maksimum]
+\label{przykl:srednia-maksimum-prostokat}
+Niech $(X,Y)$ ma rozkład jednostajny na prostokącie
+$K=[0,1]\times[0,2]$. Jego gęstość jest równa
+\[
+  f_{(X,Y)}(x,y)=\frac12\mathbf{1}_{[0,1]\times[0,2]}(x,y).
+\]
+Jest to szczególny przypadek gęstości
+$\mathbf{1}_K/\lambda_2(K)$ rozkładu jednostajnego na zbiorze borelowskim
+$K\subseteq\R^2$ o mierze $0<\lambda_2(K)<\infty$.
+Obliczymy $\mathbb{E}\max(X,Y)$.
+
+Na części prostokąta poniżej prostej $y=x$ maksimum jest równe $x$,
+a powyżej tej prostej jest równe $y$
+(rysunek~\ref{rys:maksimum-prostokat}). Zatem
+\begin{align*}
+  \mathbb{E}\max(X,Y)
+    &=\frac12\int_0^1\int_0^2\max(x,y)\,dy\,dx\\
+    &=\frac12\int_0^1\int_0^x x\,dy\,dx
+      +\frac12\int_0^1\int_x^2 y\,dy\,dx\\
+    &=\frac12\int_0^1x^2\,dx
+      +\frac14\int_0^1(4-x^2)\,dx\\
+    &=\frac16+\frac14\left(4-\frac13\right)=\frac{13}{12}.
+\end{align*}
+\end{przyklad}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.35\textwidth]{maksimum-na-prostokacie.pdf}
+  \caption{Podział prostokąta na obszary, w których maksimum jest równe
+    odpowiednio $x$ lub $y$.}
+  \label{rys:maksimum-prostokat}
+\end{figure}
+
+\begin{przyklad}[Nieskorelowane, ale zależne współrzędne]
+\label{przykl:jednostajny-kolo}
+Niech $(X,Y)$ ma rozkład jednostajny na kole
+$D=\{(x,y)\in\R^2:x^2+y^2\leq1\}$. Wówczas
+$f_{(X,Y)}(x,y)=\mathbf{1}_D(x,y)/\pi$.
+Dla $x\in[-1,1]$ z faktu~\ref{fakt:gestosci-brzegowe} wynika
+\[
+  f_X(x)=\frac1\pi\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}1\,dy
+    =\frac2\pi\sqrt{1-x^2}.
+\]
+Poza $[-1,1]$ gęstość jest równa zeru. Analogicznie otrzymujemy
+\[
+  f_X(x)=
+  \begin{cases}
+    \dfrac2\pi\sqrt{1-x^2},& |x|\leq1,\\
+    0,& |x|>1,
+  \end{cases}
+  \qquad
+  f_Y(y)=
+  \begin{cases}
+    \dfrac2\pi\sqrt{1-y^2},& |y|\leq1,\\
+    0,& |y|>1.
+  \end{cases}
+\]
+Ponieważ podcałkowa funkcja jest nieparzysta,
+\[
+  \mathbb{E}X=\frac2\pi\int_{-1}^1 x\sqrt{1-x^2}\,dx=0.
+\]
+Tak samo $\mathbb{E}Y=0$. Ponadto, całkując najpierw względem $y$, mamy
+\[
+  \mathbb{E}(XY)
+    =\frac1\pi\int_{-1}^1 x
+      \left(\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}y\,dy\right)dx=0.
+\]
+Stąd $\operatorname{Cov}(X,Y)=0$, więc $X$ i $Y$ są nieskorelowane.
+Nie są jednak niezależne: na przykład dla $(x,y)\in(3/4,1)^2$
+gęstość łączna jest równa zeru, a $f_X(x)f_Y(y)>0$.
+Równość wymagana we wniosku~\ref{wn:niezaleznosc-przez-gestosci}
+nie zachodzi zatem na zbiorze dodatniej miary.
+\end{przyklad}

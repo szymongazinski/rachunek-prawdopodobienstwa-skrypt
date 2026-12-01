@@ -1,0 +1,91 @@
+% Dalsza część wykładu 10: IMG_7287--IMG_7290.
+\section{Splot i rozkład sumy niezależnych zmiennych}
+\label{sec:splot}
+
+\begin{definicja}
+Dla funkcji borelowskich $f,g\colon\R\to\R$ ich \emph{splot} określamy wzorem
+\[
+  (f*g)(x)=\int_\R f(x-y)g(y)\,dy,
+\]
+w punktach $x$, w których całka po prawej stronie jest bezwzględnie zbieżna.
+\end{definicja}
+
+\begin{uwaga}
+Jeżeli $f$ jest ograniczona, a $\int_\R|g(y)|\,dy<\infty$, to splot
+istnieje dla każdego $x\in\R$. Istotnie, dla pewnej stałej $M$ mamy
+\[
+  \int_\R|f(x-y)g(y)|\,dy
+    \leq M\int_\R|g(y)|\,dy<\infty.
+\]
+\end{uwaga}
+
+\begin{fakt}[Gęstość sumy]
+\label{fakt:gestosc-sumy-splot}
+Jeżeli $X$ i $Y$ są niezależnymi zmiennymi o rozkładach absolutnie ciągłych
+z gęstościami $f_X$ i $f_Y$, to $X+Y$ ma rozkład absolutnie ciągły
+z gęstością daną prawie wszędzie przez
+\begin{align*}
+  f_{X+Y}(x)
+    &=(f_X*f_Y)(x)=\int_\R f_X(x-y)f_Y(y)\,dy\\
+    &=\int_\R f_Y(x-y)f_X(y)\,dy.
+\end{align*}
+\end{fakt}
+
+\begin{przyklad}[Suma dwóch zmiennych jednostajnych]
+Jeżeli $X$ i $Y$ są niezależne i mają rozkład jednostajny na $[0,1]$,
+to $f_X=f_Y=\mathbf{1}_{[0,1]}$. Ich splot ma postać
+\[
+  f_{X+Y}(x)=
+  \begin{cases}
+    x,&0\leq x\leq1,\\
+    2-x,&1<x\leq2,\\
+    0,&x\notin[0,2].
+  \end{cases}
+\]
+Gęstość tę przedstawia rysunek~\ref{rys:splot-jednostajnych}.
+\end{przyklad}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{splot-jednostajnych.pdf}
+  \caption{Gęstość rozkładu jednostajnego na $[0,1]$ oraz jej splot
+    z samą sobą, czyli gęstość sumy dwóch niezależnych zmiennych.}
+  \label{rys:splot-jednostajnych}
+\end{figure}
+
+\section{Gęstość po zmianie zmiennych}
+\label{sec:zmiana-zmiennych}
+
+\begin{twierdzenie}
+\label{tw:gestosc-po-zmianie-zmiennych}
+Niech $D\subseteq\R^n$ będzie zbiorem otwartym, a $X$ wektorem losowym
+o rozkładzie absolutnie ciągłym z gęstością $f_X$, takim że $\PP(X\in D)=1$.
+Niech $\varphi\colon D\to\widetilde D=\varphi(D)$ będzie dyfeomorfizmem,
+to znaczy bijekcją klasy $C^1$ o odwrotności klasy $C^1$.
+Wówczas $Y=\varphi(X)$ ma rozkład absolutnie ciągły z gęstością
+\[
+  f_Y(y)=
+  \begin{cases}
+    f_X\bigl(\varphi^{-1}(y)\bigr)
+      \bigl|J_{\varphi^{-1}}(y)\bigr|,&y\in\widetilde D,\\
+    0,&y\notin\widetilde D,
+  \end{cases}
+\]
+gdzie $J_{\varphi^{-1}}(y)=\det D\varphi^{-1}(y)$ jest jakobianem
+odwrotnego przekształcenia.
+\end{twierdzenie}
+\begin{samepage}
+\begin{proof}
+Dla dowolnego $B\in\B(\R^n)$, korzystając ze wzoru na zamianę
+zmiennych w całce, otrzymujemy
+\begin{align*}
+  \PP(Y\in B)
+    &=\PP\bigl(X\in\varphi^{-1}(B\cap\widetilde D)\bigr)\\
+    &=\int_{\varphi^{-1}(B\cap\widetilde D)}f_X(x)\,dx\\
+    &=\int_{B\cap\widetilde D}
+       f_X\bigl(\varphi^{-1}(y)\bigr)
+       \bigl|J_{\varphi^{-1}}(y)\bigr|\,dy
+      =\int_B f_Y(y)\,dy.\qedhere
+\end{align*}
+\end{proof}
+\end{samepage}

@@ -71,6 +71,10 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
   Wykład 9 zaczyna się od przestrzeni L^p; obejmuje też kowariancję,
   korelację, nierówności momentowe oraz dystrybuanty wektorów losowych
   i rozkłady brzegowe.
+  Wykład 10 zaczyna się od dalszego ciągu przykładu o rozkładach brzegowych
+  i niezależności. Obejmuje kryteria niezależności, rozkłady dyskretne
+  i gęstości wektorów, wartość oczekiwaną funkcji wektora, splot
+  oraz zmianę zmiennych w gęstości.
 - Definicje, przykłady, twierdzenia, fakty, lematy, wnioski i uwagi mają osobne
   liczniki ciągłe przez cały rozdział, resetowane wyłącznie przy `\chapter`.
   Sekcje i podsekcje nie resetują liczników. Numer ma postać `rozdział.numer`,

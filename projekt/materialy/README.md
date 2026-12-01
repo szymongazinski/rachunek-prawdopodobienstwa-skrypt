@@ -326,6 +326,62 @@ Uwagi do transkrypcji:
 - Rysunek trzech atomów odtworzono jako osobne edytowalne źródło
   `grafika/rozklad-laczny-trzy-punkty.tex`.
 
+## 2026-12-01: wykład 10
+
+Oryginalne pliki HEIC z Pobranych zachowano bez zmian w `2026-12-01/`.
+Kopie JPEG do odczytu pozostają wyłącznie w ignorowanym katalogu roboczym.
+Kolejność materiału ustalono według treści tablic: IMG_7276--IMG_7290.
+
+| Zdjęcie | Treść |
+| --- | --- |
+| `IMG_7276.HEIC`, `IMG_7277.HEIC` | Dalszy ciąg przykładu z wykładu 9: niezależność a rozkład łączny, tabela dla niezależnych współrzędnych. |
+| `IMG_7278.HEIC`, `IMG_7279.HEIC` | Cztery równoważne kryteria niezależności, miara produktowa i iloczyn gęstości. |
+| `IMG_7280.HEIC` | Jednoznaczność rozkładu wektora wyznaczonego przez dystrybuantę oraz definicja rozkładu dyskretnego wektora. |
+| `IMG_7281.HEIC` | Dyskretność rozkładów brzegowych, pytanie o implikację odwrotną i definicja gęstości łącznej. |
+| `IMG_7282.HEIC` | Obliczanie gęstości brzegowych z gęstości łącznej, z uzasadnieniem przez całkowanie. |
+| `IMG_7283.HEIC` | Wartość oczekiwana funkcji wektora; wzory dla rozkładu dyskretnego i absolutnie ciągłego. |
+| `IMG_7284.HEIC`, `IMG_7285.HEIC` | Średnia maksimum dla rozkładu jednostajnego na prostokącie [0,1] x [0,2], szkic podziału i wynik 13/12. |
+| `IMG_7286.HEIC` | Rozkład jednostajny na kole: gęstości brzegowe, zerowa kowariancja i brak niezależności. |
+| `IMG_7287.HEIC`, `IMG_7288.HEIC` | Definicja splotu, warunek jego istnienia oraz gęstość sumy niezależnych zmiennych. |
+| `IMG_7289.HEIC`, `IMG_7290.HEIC` | Szkic splotu dwóch gęstości jednostajnych oraz twierdzenie o zmianie zmiennych i jego dowód. |
+
+Uwagi do transkrypcji:
+
+- Wykład zaczyna się przed dalszym ciągiem przykładu. Nie powtórzono tabeli
+  z masami 1/2, 1/4, 1/4, 0 ani definicji rozkładów brzegowych; podano
+  odwołanie do przykładu 7.1. Nową tabelę dla niezależnych współrzędnych
+  oznaczono przez U i V, aby nie przypisywać poprzedniemu X innego rozkładu.
+- W kryterium iloczynu gęstości jawnie zapisano istnienie gęstości łącznej.
+  Absolutna ciągłość samych rozkładów brzegowych nie zapewnia jej istnienia.
+  Równość gęstości rozumiana jest prawie wszędzie względem miary Lebesgue'a.
+- Jednoznaczność przez dystrybuantę i wzór na wartość oczekiwaną funkcji
+  wektora uzupełniono krótkimi odwołaniami do wcześniejszych dowodów
+  jednowymiarowych, zgodnie ze wskazaniem na tablicy „analogicznie dla n=1”.
+- Pytanie o odwrotność implikacji dotyczącej dyskretności pozostawiono
+  jako ćwiczenie. Definicję wielowymiarową zapisano przez przeliczalny
+  zbiór różnych punktów zamiast wieloindeksów z tablicy.
+- Przy całkowaniu funkcji wektora dopisano całkowalność bezwzględną
+  albo nieujemność. Wzory na gęstości brzegowe obowiązują prawie wszędzie;
+  całkowanie uzasadnia twierdzenie Tonellego.
+- Dla przykładu z IMG_7286 odtworzono założenie o rozkładzie jednostajnym
+  na kole jednostkowym z widocznej gęstości 1/pi i granic
+  -sqrt(1-x^2), sqrt(1-x^2). Dopisano obliczenie E(XY)=0 przez symetrię.
+  Brak niezależności uzasadniono różnicą gęstości na zbiorze dodatniej miary,
+  ponieważ różnica w jednym punkcie nie wystarczałaby.
+- Dla splotu funkcji rzeczywistych zastosowano zbieżność bezwzględną.
+  Kryterium z tablicy używa ograniczonej f i całkowalnej g; zapisano
+  całkę z |g|. Gęstość sumy określona jest przez splot prawie wszędzie.
+- Szkic trójkątnej gęstości z IMG_7289 zapisano jako przykład sumy dwóch
+  niezależnych zmiennych jednostajnych na [0,1], z odpowiadającym mu wzorem.
+- W zmianie zmiennych przyjęto dyfeomorfizm klasy C^1 oraz P(X w D)=1.
+  Zamiast iloczynu z indykatorem obrazu zapisano funkcję przedziałami:
+  odwrotność phi nie jest określona poza obrazem. W dowodzie dla dowolnego
+  zbioru B użyto B przeciecie phi(D). Jakobian jest wyznacznikiem pochodnej
+  odwrotności, z wartością bezwzględną.
+- Szkice prostokąta i splotu odtworzono jako osobne edytowalne źródła
+  `grafika/maksimum-na-prostokacie.tex` i `grafika/splot-jednostajnych.tex`.
+  Powtórzenie jednowymiarowej gęstości jednostajnej z IMG_7284 pominięto.
+
 ## Granice wykładów
 
 Wykład 1 obejmuje dotychczasowy materiał i stwierdzenia wszystkich siedmiu
@@ -363,3 +419,8 @@ Wykład 9 zaczyna się od przestrzeni L^p. Obejmuje kowariancję i korelację,
 średnią iloczynu zmiennych niezależnych, wariancję rozkładu dwumianowego,
 nierówności Markowa i Czebyszewa, dystrybuantę wektora losowego
 oraz rozkład łączny i rozkłady brzegowe.
+
+Wykład 10 zaczyna się od dalszego ciągu przykładu z rozkładami brzegowymi
+i niezależnością. Obejmuje kryteria niezależności, rozkłady dyskretne
+i absolutnie ciągłe wektorów, gęstości brzegowe, wartość oczekiwaną
+funkcji wektora, splot oraz zmianę zmiennych w gęstości.

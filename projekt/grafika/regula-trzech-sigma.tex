@@ -1,0 +1,20 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[OT4,plmath]{polski}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=1.1cm,y=6cm,>=stealth,font=\large]
+  \fill[gray!65] (-4.5,0)
+    --plot[domain=-4.5:-3,samples=60] (\x,{exp(-(\x)^2/2)/sqrt(2*pi)})
+    --(-3,0)--cycle;
+  \fill[gray!65] (3,0)
+    --plot[domain=3:4.5,samples=60] (\x,{exp(-(\x)^2/2)/sqrt(2*pi)})
+    --(4.5,0)--cycle;
+  \draw[->] (-4.65,0)--(4.8,0) node[right] {$y$};
+  \draw[very thick,domain=-4.5:4.5,samples=160]
+    plot (\x,{exp(-(\x)^2/2)/sqrt(2*pi)});
+  \draw[densely dotted] (0,0)--(0,.41);
+  \draw (-3,.008)--(-3,-.008) node[below] {$m-3\sigma$};
+  \draw (3,.008)--(3,-.008) node[below] {$m+3\sigma$};
+  \node[below] at (0,0) {$m$};
+\end{tikzpicture}
+\end{document}

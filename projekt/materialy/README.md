@@ -382,6 +382,59 @@ Uwagi do transkrypcji:
   `grafika/maksimum-na-prostokacie.tex` i `grafika/splot-jednostajnych.tex`.
   Powtórzenie jednowymiarowej gęstości jednostajnej z IMG_7284 pominięto.
 
+## 2026-12-07: wykład 11
+
+Archiwum `Gmail (15).zip` zachowano bez zmian w `2026-12-07/`.
+Zawiera 18 zdjęć JPEG. Materiał uporządkowano według numerów i ciągłości
+treści: IMG_7363--IMG_7381, z pominięciem numeru IMG_7374,
+którego nie ma w dostarczonym archiwum. Kopie do odczytu pozostają w build/.
+
+| Zdjęcie w archiwum | Treść |
+| --- | --- |
+| `IMG_7363.jpeg`, `IMG_7364.jpeg` | Gęstość kwadratu zmiennej wykładniczej: zmiana zmiennych i metoda przez dystrybuantę. |
+| `IMG_7365.jpeg`, `IMG_7366.jpeg` | Przekształcenie (X,Y) na (X+Y,Y) i wyprowadzenie gęstości sumy przez splot. |
+| `IMG_7367.jpeg`, `IMG_7368.jpeg` | Gęstość iloczynu dodatnich niezależnych zmiennych; iloczyn dwóch zmiennych jednostajnych. |
+| `IMG_7369.jpeg`, `IMG_7370.jpeg` | Przypomnienie rozkładu normalnego, jego momenty, standaryzacja, dystrybuanta Phi i reguła trzech sigma. |
+| `IMG_7371.jpeg` | Definicja macierzy kowariancji; wariancje na przekątnej. |
+| `IMG_7372.jpeg`, `IMG_7373.jpeg` | Wartość oczekiwana macierzy losowej, wektor kolumnowy i macierzowa postać kowariancji. |
+| `IMG_7375.jpeg` | Gęstość wektora niezależnych standardowych zmiennych normalnych; oznaczenie N(0,I). |
+| `IMG_7376.jpeg`, `IMG_7377.jpeg` | Gęstość po nieosobliwym przekształceniu liniowym; dodatnio określona macierz Q. |
+| `IMG_7378.jpeg`, `IMG_7379.jpeg` | Dowód C_Y = A C_X A^T oraz Q^(-1) = C_Y dla standardowego wektora normalnego. |
+| `IMG_7380.jpeg`, `IMG_7381.jpeg` | Przesunięcie o wektor średniej i końcowy wzór gęstości N(m,C_Y). |
+
+Uwagi do transkrypcji:
+
+- Wykład 11 zaczyna się od przykładu z IMG_7363. Zachowano obie metody
+  obliczenia gęstości kwadratu. Dla t=0 nie stosuje się wzoru zawierającego
+  1/sqrt(t); wartość gęstości w tym punkcie można ustalić dowolnie.
+- Pominięto ponowne przepisanie jednowymiarowej gęstości normalnej,
+  zastępując je odwołaniem do wcześniejszego przykładu. Zachowano nowe informacje
+  o momentach, standaryzacji, Phi i regule trzech sigma.
+- Macierze pochodnych odwrotności w przykładach sumy i iloczynu zapisano
+  w standardowej konwencji: wiersze odpowiadają składowym odwrotności,
+  a kolumny zmiennym u,v. Na tablicy zapis jest transponowany;
+  nie zmienia to wyznaczników 1 oraz 1/v.
+- W iloczynie jednostajnych zapisano pełny zakres: gęstość -ln(u) dla
+  0<u<1 i zero poza nim. Wszystkie gęstości rozumiane są z dokładnością
+  do zbiorów miary Lebesgue'a zero.
+- Na tablicy prawdopodobieństwo poza trzema odchyleniami standardowymi
+  zaokrąglono do 0,003. W skrypcie podano dokładniejsze przybliżenie
+  2(1-Phi(3)) = 0,002699796..., czyli około 0,0027.
+- Do istnienia macierzy kowariancji założono skończone drugie momenty.
+  Wartość oczekiwaną macierzy określono przy całkowalności każdej składowej.
+- We wzorze gęstości przekształconego wektora konsekwentnie użyto y
+  jako argumentu, zamiast mieszanego zapisu x,y na tablicy.
+  Oznaczono Q = (A^(-1))^T A^(-1), a następnie wykazano Q = C_Y^(-1).
+- Tożsamość dla kowariancji A X nie wymaga nieosobliwości A;
+  nieosobliwość zachowano w wyprowadzaniu gęstości normalnej.
+  Ostatni wzór dotyczy niezdegenerowanego rozkładu normalnego.
+- Szkic trzech sigma odtworzono w edytowalnym pliku
+  `grafika/regula-trzech-sigma.tex`.
+- Na dodatkowe polecenie użytkownika przy definicji splotu w wykładzie 10
+  dodano kursywą hiperlink do https://szymongazinski.github.io/convolution-sandbox/
+  z informacją, że jest to propozycja autora skryptu. Adres potwierdzono
+  przez GitHub Pages API repozytorium convolution-sandbox.
+
 ## Granice wykładów
 
 Wykład 1 obejmuje dotychczasowy materiał i stwierdzenia wszystkich siedmiu
@@ -424,3 +477,7 @@ Wykład 10 zaczyna się od dalszego ciągu przykładu z rozkładami brzegowymi
 i niezależnością. Obejmuje kryteria niezależności, rozkłady dyskretne
 i absolutnie ciągłe wektorów, gęstości brzegowe, wartość oczekiwaną
 funkcji wektora, splot oraz zmianę zmiennych w gęstości.
+
+Wykład 11 zaczyna się od kwadratu zmiennej wykładniczej. Dalej obejmuje
+wyprowadzenie gęstości sumy i iloczynu, standaryzację rozkładu normalnego,
+regułę trzech sigma, macierz kowariancji i wielowymiarowy rozkład normalny.

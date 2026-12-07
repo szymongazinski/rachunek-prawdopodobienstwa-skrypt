@@ -1,0 +1,113 @@
+% Wykład 11: IMG_7363--IMG_7368, w kolejności zdjęć.
+\poczatekwykladu{11}
+
+\section{Przykłady zmiany zmiennych}
+\label{sec:przyklady-zmiany-zmiennych}
+
+\begin{przyklad}[Kwadrat zmiennej wykładniczej]
+Niech $X\sim\operatorname{Exp}(\lambda)$, gdzie $\lambda>0$, oraz $Y=X^2$.
+Przekształcenie $\varphi\colon(0,\infty)\to(0,\infty)$,
+$\varphi(x)=x^2$, jest dyfeomorfizmem. Dla $y>0$ mamy
+\[
+  \varphi^{-1}(y)=\sqrt y,
+  \qquad (\varphi^{-1})'(y)=\frac1{2\sqrt y}.
+\]
+Z twierdzenia~\ref{tw:gestosc-po-zmianie-zmiennych} otrzymujemy
+\[
+  f_Y(y)=
+  \begin{cases}
+    \dfrac{\lambda}{2\sqrt y}\,e^{-\lambda\sqrt y},&y>0,\\[4pt]
+    0,&y\leq0.
+  \end{cases}
+\]
+Ten sam wynik można uzyskać przez dystrybuantę. Ponieważ $X>0$ prawie
+na pewno, dla $t\geq0$ zachodzi
+\[
+  F_Y(t)=\PP(X^2\leq t)=\PP(X\leq\sqrt t)
+    =F_X(\sqrt t)=1-e^{-\lambda\sqrt t}.
+\]
+Dla $t<0$ mamy $F_Y(t)=0$, natomiast dla $t>0$
+\[
+  f_Y(t)=F_Y'(t)=f_X(\sqrt t)\frac1{2\sqrt t}
+    =\frac{\lambda}{2\sqrt t}e^{-\lambda\sqrt t}.
+\]
+\end{przyklad}
+
+\begin{przyklad}[Wyprowadzenie gęstości sumy]
+Niech $X$ i $Y$ będą niezależnymi zmiennymi o gęstościach $f_X$ i $f_Y$.
+Wprowadzamy wektor
+\[
+  (U,V)=(X+Y,Y)=\varphi(X,Y),
+  \qquad \varphi(x,y)=(x+y,y).
+\]
+Jest to dyfeomorfizm $\R^2$ na $\R^2$, przy czym
+\[
+  \varphi^{-1}(u,v)=(u-v,v),
+  \qquad
+  D\varphi^{-1}(u,v)=
+  \begin{pmatrix}1&-1\\0&1\end{pmatrix},
+  \qquad J_{\varphi^{-1}}(u,v)=1.
+\]
+Z niezależności $f_{(X,Y)}(x,y)=f_X(x)f_Y(y)$ prawie wszędzie, więc
+\[
+  f_{(U,V)}(u,v)
+    =f_{(X,Y)}(u-v,v)=f_X(u-v)f_Y(v).
+\]
+Całkując względem drugiej współrzędnej, uzyskujemy
+\[
+  f_{X+Y}(u)=f_U(u)
+    =\int_\R f_X(u-v)f_Y(v)\,dv=(f_X*f_Y)(u).
+\]
+W ten sposób otrzymaliśmy wzór z faktu~\ref{fakt:gestosc-sumy-splot}.
+\end{przyklad}
+
+\begin{przyklad}[Iloczyn dodatnich zmiennych]
+\label{przykl:gestosc-iloczynu}
+Niech $X,Y>0$ prawie na pewno będą niezależnymi zmiennymi
+o gęstościach $f_X$ i $f_Y$. Aby znaleźć gęstość $XY$, przyjmujemy
+\[
+  (U,V)=(XY,Y)=\varphi(X,Y),
+  \qquad \varphi(x,y)=(xy,y),\quad x,y>0.
+\]
+Przekształcenie jest dyfeomorfizmem $(0,\infty)^2$ na $(0,\infty)^2$.
+Dla $u,v>0$ mamy
+\[
+  \varphi^{-1}(u,v)=\left(\frac uv,v\right),
+  \qquad
+  D\varphi^{-1}(u,v)=
+  \begin{pmatrix}1/v&-u/v^2\\0&1\end{pmatrix},
+  \qquad J_{\varphi^{-1}}(u,v)=\frac1v.
+\]
+Zatem
+\[
+  f_{(U,V)}(u,v)=
+  \begin{cases}
+    f_X(u/v)f_Y(v)\dfrac1v,&u>0,\ v>0,\\
+    0,&\text{w pozostałych przypadkach}.
+  \end{cases}
+\]
+Gęstość iloczynu jest więc dana dla $u>0$ wzorem
+\[
+  f_{XY}(u)=f_U(u)=\int_0^\infty f_X(u/v)f_Y(v)\frac{dv}{v},
+\]
+a dla $u\leq0$ przyjmujemy $f_{XY}(u)=0$.
+
+Jeżeli $X$ i $Y$ mają rozkład jednostajny na $(0,1)$, to dla $u>0$
+\begin{align*}
+  f_{XY}(u)
+    &=\int_0^1\mathbf{1}_{(0,1)}(u/v)\frac{dv}{v}\\
+    &=\begin{cases}
+        \displaystyle\int_u^1\frac{dv}{v}=-\ln u,&0<u<1,\\
+        0,&u\geq1.
+      \end{cases}
+\end{align*}
+Warunek $0<u/v<1$ jest bowiem równoważny $v>u$ przy $u,v>0$.
+Ostatecznie
+\[
+  f_{XY}(u)=
+  \begin{cases}
+    -\ln u,&0<u<1,\\
+    0,&u\notin(0,1).
+  \end{cases}
+\]
+\end{przyklad}

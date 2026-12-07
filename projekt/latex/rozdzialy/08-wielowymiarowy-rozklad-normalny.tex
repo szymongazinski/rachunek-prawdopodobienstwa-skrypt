@@ -1,0 +1,193 @@
+% Dalsza część wykładu 11: IMG_7369--IMG_7381 (bez IMG_7374 w archiwum).
+\chapter{Wielowymiarowy rozkład normalny}
+\label{chap:wielowymiarowy-normalny}
+
+\section{Standaryzacja i reguła trzech sigma}
+\label{sec:standaryzacja-normalnego}
+
+Dla standardowej zmiennej normalnej $Z\sim N(0,1)$ oraz $\sigma>0$
+zmienna $Y=\sigma Z+m$ ma rozkład $N(m,\sigma^2)$
+(zob. przykład~\ref{przykl:rozklad-normalny}). Jej parametry są równe
+\[
+  \mathbb{E}Y=m,\qquad \operatorname{Var}Y=\sigma^2.
+\]
+W drugą stronę, jeżeli $Y\sim N(m,\sigma^2)$, to
+\[
+  Z=\frac{Y-m}{\sigma}\sim N(0,1).
+\]
+Przejście to nazywamy \emph{standaryzacją}.
+
+Dystrybuantę standardowego rozkładu normalnego oznaczamy przez
+\[
+  \Phi(t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^t e^{-x^2/2}\,dx.
+\]
+Jest to funkcja specjalna. Gęstość normalna szybko maleje z dala od średniej;
+w szczególności
+\[
+  \PP(|Z|>3)=2\bigl(1-\Phi(3)\bigr)\approx0{,}0027.
+\]
+Stąd dla $Y\sim N(m,\sigma^2)$ otrzymujemy \emph{regułę trzech sigma}:
+\[
+  \PP(|Y-m|>3\sigma)\approx0{,}0027,
+  \qquad
+  \PP(m-3\sigma\leq Y\leq m+3\sigma)\approx0{,}9973.
+\]
+Poza przedziałem trzech odchyleń standardowych od średniej pozostaje
+zatem około $0{,}27\%$ prawdopodobieństwa
+(rysunek~\ref{rys:trzy-sigma}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{regula-trzech-sigma.pdf}
+  \caption{Reguła trzech sigma. Zacieniowano oba ogony poza przedziałem
+    $[m-3\sigma,m+3\sigma]$.}
+  \label{rys:trzy-sigma}
+\end{figure}
+
+\section{Macierz kowariancji}
+\label{sec:macierz-kowariancji}
+
+\begin{definicja}
+\label{def:macierz-kowariancji}
+Niech $X=(X_1,\ldots,X_n)^{\mathsf T}$ będzie wektorem losowym,
+którego współrzędne należą do $L^2(\Omega)$.
+\emph{Macierzą kowariancji} wektora $X$ nazywamy macierz
+\[
+  C_X=\bigl[\operatorname{Cov}(X_i,X_j)\bigr]_{i,j=1}^n
+   =\begin{pmatrix}
+      \operatorname{Cov}(X_1,X_1)&\cdots&\operatorname{Cov}(X_1,X_n)\\
+      \vdots&\ddots&\vdots\\
+      \operatorname{Cov}(X_n,X_1)&\cdots&\operatorname{Cov}(X_n,X_n)
+    \end{pmatrix}.
+\]
+Na przekątnej macierzy $C_X$ stoją wariancje
+$\operatorname{Var}X_1,\ldots,\operatorname{Var}X_n$.
+\end{definicja}
+
+\begin{uwaga}[Wartość oczekiwana macierzy losowej]
+Jeżeli $M=[M_{ij}]$ jest macierzą losową rozmiaru $r\times s$,
+której wszystkie elementy są całkowalne, to określamy
+\[
+  \mathbb{E}M=\bigl[\mathbb{E}M_{ij}\bigr]_{
+    \substack{1\leq i\leq r\\1\leq j\leq s}}.
+\]
+W szczególności dla wektora kolumnowego $X=(X_1,\ldots,X_n)^{\mathsf T}$
+\[
+  \mathbb{E}X=(\mathbb{E}X_1,\ldots,\mathbb{E}X_n)^{\mathsf T},
+  \qquad
+  X-\mathbb{E}X=(X_1-\mathbb{E}X_1,\ldots,X_n-\mathbb{E}X_n)^{\mathsf T}.
+\]
+Definicję~\ref{def:macierz-kowariancji} możemy więc zapisać zwięźle:
+\[
+  C_X=\mathbb{E}\bigl[(X-\mathbb{E}X)(X-\mathbb{E}X)^{\mathsf T}\bigr].
+\]
+Jeżeli $A$ i $B$ są macierzami deterministycznymi o wymiarach
+umożliwiających mnożenie, to z liniowości wartości oczekiwanej wynika
+\[
+  \mathbb{E}(AMB)=A(\mathbb{E}M)B.
+\]
+\end{uwaga}
+
+\section{Standardowy wektor normalny}
+\label{sec:standardowy-wektor-normalny}
+
+Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi o rozkładzie $N(0,1)$
+oraz $X=(X_1,\ldots,X_n)^{\mathsf T}$. Z kryterium iloczynu gęstości mamy
+\begin{align*}
+  f_X(x)
+    &=\prod_{i=1}^n f_{X_i}(x_i)
+      =\frac1{(2\pi)^{n/2}}
+        \exp\!\left(-\frac{x_1^2+\cdots+x_n^2}{2}\right)\\
+    &=\frac1{(2\pi)^{n/2}}e^{-|x|^2/2},\qquad x\in\R^n.
+\end{align*}
+Używamy tu euklidesowego iloczynu skalarnego i normy:
+\[
+  \langle x,y\rangle=\sum_{i=1}^n x_i y_i,
+  \qquad |x|^2=\langle x,x\rangle.
+\]
+Rozkład tego wektora oznaczamy przez $N(0,I_n)$, gdzie $0\in\R^n$
+jest wektorem zerowym, a $I_n$ macierzą jednostkową.
+Wówczas $\mathbb{E}X=0$ i $C_X=I_n$: na przekątnej stoją jedynki,
+a poza przekątną kowariancje niezależnych współrzędnych są równe zeru.
+
+\section{Liniowe przekształcenia wektora normalnego}
+\label{sec:liniowe-przeksztalcenia-normalnego}
+
+Niech $X\sim N(0,I_n)$, a $A\in\R^{n\times n}$ będzie macierzą
+nieosobliwą, czyli $\det A\ne0$. Rozważmy $Y=AX$.
+Przekształcenie $x\mapsto Ax$ jest dyfeomorfizmem $\R^n$ na $\R^n$
+o odwrotności $y\mapsto A^{-1}y$. Ze wzoru na zmianę zmiennych otrzymujemy
+\begin{align*}
+  f_Y(y)
+    &=f_X(A^{-1}y)|\det A^{-1}|\\
+    &=\frac{|\det A^{-1}|}{(2\pi)^{n/2}}
+      \exp\!\left(-\frac12\langle A^{-1}y,A^{-1}y\rangle\right)\\
+    &=\frac{|\det A^{-1}|}{(2\pi)^{n/2}}
+      \exp\!\left(-\frac12\langle Qy,y\rangle\right),
+      \qquad Q=(A^{-1})^{\mathsf T}A^{-1}.
+\end{align*}
+Macierz $Q$ jest dodatnio określona, ponieważ dla $z\ne0$
+\[
+  \langle Qz,z\rangle
+    =\langle A^{-1}z,A^{-1}z\rangle=|A^{-1}z|^2>0.
+\]
+
+\begin{fakt}[Macierz kowariancji po przekształceniu liniowym]
+\label{fakt:kowariancja-po-przeksztalceniu}
+Niech $X$ będzie wektorem losowym o współrzędnych z $L^2(\Omega)$
+i macierzy kowariancji $C_X$, a $A\in\R^{n\times n}$ niech będzie macierzą
+deterministyczną. Dla $Y=AX$ zachodzi
+\[
+  C_Y=AC_XA^{\mathsf T}.
+\]
+\end{fakt}
+\begin{proof}
+Korzystając z $\mathbb{E}(AX)=A\mathbb{E}X$ oraz własności transpozycji,
+otrzymujemy
+\begin{align*}
+  C_Y
+    &=\mathbb{E}\bigl[(Y-\mathbb{E}Y)(Y-\mathbb{E}Y)^{\mathsf T}\bigr]\\
+    &=\mathbb{E}\bigl[(AX-A\mathbb{E}X)(AX-A\mathbb{E}X)^{\mathsf T}\bigr]\\
+    &=\mathbb{E}\bigl[A(X-\mathbb{E}X)(X-\mathbb{E}X)^{\mathsf T}
+                       A^{\mathsf T}\bigr]\\
+    &=A\mathbb{E}\bigl[(X-\mathbb{E}X)(X-\mathbb{E}X)^{\mathsf T}\bigr]
+        A^{\mathsf T}=AC_XA^{\mathsf T}.
+\end{align*}
+\end{proof}
+
+\begin{wniosek}
+Jeżeli $X\sim N(0,I_n)$, $Y=AX$ i $A$ jest nieosobliwa, to
+\[
+  C_Y=AA^{\mathsf T},\qquad Q=C_Y^{-1},
+  \qquad \det Q=(\det A^{-1})^2.
+\]
+\end{wniosek}
+\begin{proof}
+Mamy $C_X=I_n$, więc $C_Y=AI_nA^{\mathsf T}=AA^{\mathsf T}$.
+Ponadto
+\[
+  Q^{-1}
+    =\bigl((A^{-1})^{\mathsf T}A^{-1}\bigr)^{-1}
+    =A\bigl((A^{-1})^{\mathsf T}\bigr)^{-1}
+    =AA^{\mathsf T}=C_Y.
+\]
+Równość wyznaczników wynika z multiplikatywności wyznacznika
+i równości wyznaczników macierzy oraz jej transpozycji.
+\end{proof}
+
+Ostatecznie, dla $Y=AX+m$, gdzie $m\in\R^n$ i $A$ jest nieosobliwa,
+mamy $\mathbb{E}Y=m$ oraz $C_Y=AA^{\mathsf T}$. Przesunięcie nie zmienia
+macierzy kowariancji, ponieważ $Y-\mathbb{E}Y=AX$.
+Podstawiając $Q=C_Y^{-1}$ i
+$|\det A^{-1}|=1/\sqrt{\det C_Y}$, dostajemy gęstość
+\[
+  f_Y(y)=\frac1{(2\pi)^{n/2}\sqrt{\det C_Y}}
+    \exp\!\left(-\frac12
+      \bigl\langle C_Y^{-1}(y-m),y-m\bigr\rangle\right),
+    \qquad y\in\R^n.
+\]
+Rozkład ten nazywamy \emph{niezdegenerowanym wielowymiarowym rozkładem
+normalnym} i oznaczamy przez
+\[
+  Y\sim N(m,C_Y).
+\]

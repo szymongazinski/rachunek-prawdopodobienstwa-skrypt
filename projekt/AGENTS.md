@@ -75,6 +75,12 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
   i niezależności. Obejmuje kryteria niezależności, rozkłady dyskretne
   i gęstości wektorów, wartość oczekiwaną funkcji wektora, splot
   oraz zmianę zmiennych w gęstości.
+  Wykład 11 zaczyna się od kwadratu zmiennej wykładniczej; obejmuje
+  wyprowadzenie splotu i gęstości iloczynu, standaryzację normalną,
+  regułę trzech sigma, macierz kowariancji oraz wielowymiarowy rozkład normalny.
+- Przy definicji splotu zachowuj uwagę kursywą z hiperlinkiem do
+  `https://szymongazinski.github.io/convolution-sandbox/` i informacją,
+  że wizualizacja jest propozycją autora skryptu, zgodnie z poleceniem użytkownika.
 - Definicje, przykłady, twierdzenia, fakty, lematy, wnioski i uwagi mają osobne
   liczniki ciągłe przez cały rozdział, resetowane wyłącznie przy `\chapter`.
   Sekcje i podsekcje nie resetują liczników. Numer ma postać `rozdział.numer`,

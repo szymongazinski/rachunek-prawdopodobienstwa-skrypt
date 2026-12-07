@@ -87,6 +87,11 @@ Wykład 10 zaczyna się od dalszego ciągu przykładu o rozkładach brzegowych
 i niezależności. Dalej obejmuje kryteria niezależności, dyskretne
 i absolutnie ciągłe rozkłady wektorów, gęstości brzegowe, wartość oczekiwaną
 funkcji wektora, splot i zmianę zmiennych w gęstości.
+Wykład 11 zaczyna się od przykładu kwadratu zmiennej wykładniczej.
+Obejmuje wyprowadzenie splotu i gęstości iloczynu, standaryzację,
+regułę trzech sigma, macierz kowariancji oraz wielowymiarowy rozkład normalny.
+Przy definicji splotu zamieszczono kursywą propozycję autora skryptu:
+[interaktywną wizualizację splotu](https://szymongazinski.github.io/convolution-sandbox/).
 
 ## Formatowanie
 

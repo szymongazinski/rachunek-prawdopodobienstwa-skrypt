@@ -82,6 +82,11 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
   obrazu standardowego wektora dwuwymiarowego. Dalej obejmuje własności
   wektora normalnego oraz definicję, istnienie i jednoznaczność warunkowej
   wartości oczekiwanej, warunkowanie względem rozbioru i przykład przedziałów.
+  Wykład 13 (z poniedziałku 14 grudnia) zaczyna się od liniowości WWO.
+  Zgodnie z poleceniem użytkownika pominięto przypomnienie definicji.
+  Dalej obejmuje pozostałe własności WWO, twierdzenia o zbieżności,
+  wyłączanie czynnika mierzalnego, nierówność Jensena, warunkowanie
+  względem zmiennej losowej, przedstawienie jako h(Y) i przypadek dyskretny.
 - Przy definicji splotu zachowuj uwagę kursywą z hiperlinkiem do
   `https://szymongazinski.github.io/convolution-sandbox/` i informacją,
   że wizualizacja jest propozycją autora skryptu, zgodnie z poleceniem użytkownika.

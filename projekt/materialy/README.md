@@ -490,6 +490,57 @@ Uwagi do transkrypcji:
 - Częściowy szkic z IMG_7409 uzupełniono do pełnego wykresu w osobnym,
   edytowalnym źródle `grafika/wwo-na-przedzialach.tex`.
 
+### Wykład 13 z 14 grudnia 2026
+
+Kolejne 14 zdjęć skopiowano do tego samego katalogu `2026-12-14/`
+z `C:\Users\szymo\Pictures\iCloud Photos\Photos`; oryginały pozostawiono
+na miejscu. Użytkownik wskazał, że jest to dzisiejszy kolejny wykład RP,
+i polecił pominąć przypomnienie.
+
+| Pliki | Treść |
+| --- | --- |
+| `IMG_7444.HEIC` | Przypomnienie definicji WWO (pominięte w skrypcie) i nagłówek własności. |
+| `IMG_7445.HEIC` | Liniowość WWO i dowód. |
+| `IMG_7446.HEIC` | WWO przy niezależności od sigma-ciała i dowód. |
+| `IMG_7447.HEIC` | Warunkowanie zmiennej mierzalnej, zachowanie średniej i własność wieży. |
+| `IMG_7448.HEIC` | Dowód własności wieży oraz nieujemność WWO. |
+| `IMG_7449.HEIC` | Oszacowanie modułu WWO przez WWO modułu i dowód. |
+| `IMG_7450.HEIC` | Zbieżność monotoniczna i zdominowana dla WWO; wyłączanie czynnika mierzalnego. |
+| `IMG_7451.HEIC` | Dowód wyłączania czynnika dla indykatora zbioru. |
+| `IMG_7452.HEIC`, `IMG_7453.HEIC` | Warunkowa nierówność Jensena i dowód przez supremum funkcji afinicznych. |
+| `IMG_7454.HEIC` | Definicja WWO względem zmiennej losowej; przedstawienie jako h(Y). |
+| `IMG_7455.HEIC`, `IMG_7456.HEIC` | Dowód przedstawienia h(Y) przez twierdzenie Radona--Nikodyma i oznaczenie E(X\|Y=y). |
+| `IMG_7457.HEIC` | Dyskretna zmienna warunkująca i wzór na h(y) na atomach dodatniego prawdopodobieństwa. |
+
+Uwagi do transkrypcji:
+
+- Zachowano kolejność dziesięciu własności z tablicy. Wykład 13 zaczyna się
+  przed liniowością; nie przepisano ponownie definicji z IMG_7444.
+- Zapis tablicowy X należące do sigma-ciała zastąpiono poprawnym określeniem
+  „X jest mierzalna względem sigma-ciała”. Równości, nierówności i zbieżności
+  WWO zapisano z dokładnością prawie na pewno.
+- Dowód nieujemności uzupełniono o wybór A={E(X|F)<0}. Monotoniczność
+  wyprowadzono bezpośrednio z liniowości i nieujemności, aby uzasadnić Jensena.
+- Twierdzenia o zbieżności podano z założeniami X_n,X z L^1, zgodnie
+  z tablicą. Na zdjęciach nie ma ich dowodów; nie dopisywano osobnych dowodów.
+- Własność wyłączania czynnika zachowano dla X,XY z L^1 i rzeczywistej,
+  F-mierzalnej Y. Tablicowe „dalej jak zawsze” rozwinięto w szkic przejścia
+  od indykatorów przez funkcje proste do ograniczonych, a następnie do
+  obcięć Y_n=Y*1_{|Y|<=n}, stosując zbieżność zdominowaną dla WWO.
+- W IMG_7452 współczynniki alfa_n i beta_n nazwano wymiernymi. Dla dowolnej
+  wypukłej funkcji skończonej na R nie jest to poprawne: np. funkcja
+  f(x)=sqrt(2)*x nie ma globalnej afinicznej minoranty o wymiernym nachyleniu.
+  Zapisano współczynniki rzeczywiste i przeliczalny wybór prostych
+  podpierających w punktach wymiernych. To wystarcza do dowodu Jensena.
+- W dowodzie przedstawienia h(Y) uwzględniono skończoną miarę znakowaną,
+  całkowalność h względem rozkładu Y oraz całkowalność h(Y).
+- Oznaczenie E(X|Y=y)=h(y) doprecyzowano: h jest wyznaczona tylko
+  prawie wszędzie względem rozkładu Y. W przykładzie dyskretnym atomy
+  dodatniego prawdopodobieństwa pokrywają przestrzeń z dokładnością
+  do zbioru zerowego; poza nośnikiem można wybrać h=0.
+- W ostatnim wzorze z IMG_7457 zapisano całkę z X, zgodnie z poprzednimi
+  wierszami obliczenia (na końcu tablicy integrand został pominięty).
+
 ## Granice wykładów
 
 Wykład 1 obejmuje dotychczasowy materiał i stwierdzenia wszystkich siedmiu
@@ -541,3 +592,9 @@ Wykład 12 zaczyna się od przykładu obrazu afinicznego wektora normalnego.
 Dalej obejmuje normalność kombinacji liniowych, kryterium niezależności
 współrzędnych wektora normalnego i kolejny przykład, a następnie
 warunkową wartość oczekiwaną, jej istnienie, jednoznaczność i wzór dla rozbioru.
+
+Wykład 13 zaczyna się od liniowości WWO, bez przypomnienia definicji.
+Obejmuje własności WWO i ich dowody, twierdzenia o zbieżności,
+wyłączanie czynnika mierzalnego, warunkową nierówność Jensena,
+warunkowanie względem zmiennej losowej oraz przedstawienie h(Y)
+i przykład dyskretnej zmiennej warunkującej.

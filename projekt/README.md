@@ -96,6 +96,10 @@ Wykład 12, z czwartku 10 grudnia, zaczyna się od afinicznego obrazu
 dwuwymiarowego wektora normalnego. Dalej obejmuje własności rozkładu
 normalnego oraz warunkową wartość oczekiwaną: istnienie, jednoznaczność
 i warunkowanie względem rozbioru przestrzeni.
+Wykład 13, z poniedziałku 14 grudnia, zaczyna się od liniowości warunkowej
+wartości oczekiwanej, z pominięciem przypomnienia definicji. Obejmuje własności
+WWO, twierdzenia o zbieżności, wyłączanie czynnika mierzalnego, nierówność
+Jensena oraz warunkowanie względem zmiennej losowej i przypadek dyskretny.
 
 ## Formatowanie
 

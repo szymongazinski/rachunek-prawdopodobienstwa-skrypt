@@ -1,0 +1,320 @@
+% Wykład 13 (14 grudnia): IMG_7444--IMG_7457, w kolejności zdjęć.
+% Pominięto przypomnienie definicji z IMG_7444, zgodnie z poleceniem użytkownika.
+% Nową sekcję zaczynamy po całym przykładzie i jego rysunku z wykładu 12.
+\clearpage
+\poczatekwykladu{13}
+
+\section{Własności warunkowej wartości oczekiwanej}
+\label{sec:wlasnosci-wwo}
+
+W poniższych własnościach $X,Y\in L^1(\Omega,\mathcal B,\PP)$,
+a $\F\subseteq\mathcal B$ jest pod-$\sigma$-ciałem, o ile nie podano
+innych założeń. Równości i nierówności między zmiennymi losowymi
+rozumiemy prawie na pewno.
+
+\begin{fakt}[Liniowość]
+\label{fakt:wwo-liniowosc}
+Dla dowolnych $\alpha,\beta\in\R$ zachodzi
+\[
+  \mathbb E(\alpha X+\beta Y\mid\F)
+    =\alpha\mathbb E(X\mid\F)+\beta\mathbb E(Y\mid\F).
+\]
+\end{fakt}
+\begin{proof}
+Prawa strona jest całkowalna i $\F$-mierzalna. Dla każdego $A\in\F$
+z liniowości całki oraz definicji WWO otrzymujemy
+\begin{align*}
+  \int_A(\alpha X+\beta Y)\,d\PP
+    &=\alpha\int_A X\,d\PP+\beta\int_A Y\,d\PP\\
+    &=\alpha\int_A\mathbb E(X\mid\F)\,d\PP
+      +\beta\int_A\mathbb E(Y\mid\F)\,d\PP\\
+    &=\int_A\bigl[\alpha\mathbb E(X\mid\F)
+      +\beta\mathbb E(Y\mid\F)\bigr]\,d\PP.
+\end{align*}
+Teza wynika z jednoznaczności warunkowej wartości oczekiwanej.
+\end{proof}
+
+\begin{fakt}[Warunkowanie przy niezależności]
+\label{fakt:wwo-niezaleznosc}
+Jeżeli $X$ jest niezależna od $\F$, czyli $\sigma(X)$ i $\F$
+są niezależne, to
+\[
+  \mathbb E(X\mid\F)=\mathbb EX.
+\]
+\end{fakt}
+\begin{proof}
+Stała $\mathbb EX$ jest całkowalna i $\F$-mierzalna. Dla $A\in\F$
+zmienne $\mathbf1_A$ i $X$ są niezależne, więc
+\[
+  \int_A X\,d\PP
+    =\mathbb E(\mathbf1_A X)
+    =\mathbb E\mathbf1_A\,\mathbb EX
+    =\PP(A)\mathbb EX
+    =\int_A\mathbb EX\,d\PP.
+\]
+Ponownie stosujemy jednoznaczność.
+\end{proof}
+
+\begin{fakt}[Warunkowanie zmiennej mierzalnej]
+\label{fakt:wwo-mierzalna}
+Jeżeli $X$ jest $\F$-mierzalna, to
+\[
+  \mathbb E(X\mid\F)=X.
+\]
+\end{fakt}
+\begin{proof}
+Zmienna $X$ sama spełnia oba warunki z definicji~\ref{def:wwo}.
+\end{proof}
+
+\begin{fakt}[Zachowanie wartości oczekiwanej]
+\label{fakt:wwo-srednia}
+Zachodzi
+\[
+  \mathbb E\bigl[\mathbb E(X\mid\F)\bigr]=\mathbb EX.
+\]
+\end{fakt}
+\begin{proof}
+W warunku całkowym z definicji WWO bierzemy $A=\Omega\in\F$:
+\[
+  \mathbb E\bigl[\mathbb E(X\mid\F)\bigr]
+    =\int_\Omega\mathbb E(X\mid\F)\,d\PP
+    =\int_\Omega X\,d\PP=\mathbb EX.
+\]
+\end{proof}
+
+\begin{fakt}[Własność wieży]
+\label{fakt:wwo-wieza}
+Jeżeli $\F_1\subseteq\F_2\subseteq\mathcal B$, to
+\[
+  \mathbb E\bigl(\mathbb E(X\mid\F_2)\mid\F_1\bigr)
+    =\mathbb E(X\mid\F_1).
+\]
+\end{fakt}
+\begin{proof}
+Zmienna po lewej stronie jest całkowalna i $\F_1$-mierzalna.
+Dla każdego $A\in\F_1$ mamy także $A\in\F_2$, a zatem
+\[
+  \int_A\mathbb E\bigl(\mathbb E(X\mid\F_2)\mid\F_1\bigr)\,d\PP
+    =\int_A\mathbb E(X\mid\F_2)\,d\PP
+    =\int_A X\,d\PP.
+\]
+Jest to więc warunkowa wartość oczekiwana $X$ względem $\F_1$.
+\end{proof}
+
+\begin{fakt}[Zachowanie nieujemności]
+\label{fakt:wwo-nieujemnosc}
+Jeżeli $X\geq0$, to $\mathbb E(X\mid\F)\geq0$.
+\end{fakt}
+\begin{proof}
+Oznaczmy $Z=\mathbb E(X\mid\F)$. Dla każdego $A\in\F$ zachodzi
+\[
+  \int_A Z\,d\PP=\int_A X\,d\PP\geq0.
+\]
+Wybierając $A=\{Z<0\}\in\F$, otrzymujemy całkę funkcji niedodatniej,
+która jest jednocześnie nieujemna. Zatem $\mathbf1_A Z=0$
+prawie na pewno, czyli $Z\geq0$ prawie na pewno.
+\end{proof}
+
+Z nieujemności i liniowości wynika również monotoniczność:
+\begin{equation}
+  X\leq Y\quad\Longrightarrow\quad
+  \mathbb E(X\mid\F)\leq\mathbb E(Y\mid\F).
+  \label{eq:wwo-monotonicznosc}
+\end{equation}
+Wystarczy zastosować poprzedni fakt do $Y-X\geq0$.
+
+\begin{fakt}[Oszacowanie modułu]
+\label{fakt:wwo-modul}
+Zachodzi
+\[
+  |\mathbb E(X\mid\F)|\leq\mathbb E(|X|\mid\F).
+\]
+\end{fakt}
+\begin{proof}
+Rozkładając $X=X^+-X^-$ i korzystając z liniowości oraz nieujemności,
+dostajemy
+\begin{align*}
+  |\mathbb E(X\mid\F)|
+    &=|\mathbb E(X^+\mid\F)-\mathbb E(X^-\mid\F)|\\
+    &\leq\mathbb E(X^+\mid\F)+\mathbb E(X^-\mid\F)
+      =\mathbb E(|X|\mid\F).
+\end{align*}
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenia o zbieżności dla WWO]
+\label{tw:wwo-zbieznosc}
+Niech $X_n,X\in L^1(\Omega)$ oraz $\F\subseteq\mathcal B$.
+\begin{enumerate}[label=\alph*)]
+  \item Jeżeli $X_n\geq0$ oraz $X_n\uparrow X$ prawie na pewno, to
+    \[
+      \mathbb E(X_n\mid\F)\uparrow\mathbb E(X\mid\F)
+      \qquad\text{prawie na pewno}.
+    \]
+  \item Jeżeli $X_n\to X$ prawie na pewno i istnieje
+    $Y\in L^1(\Omega)$ taka, że $|X_n|\leq Y$ prawie na pewno
+    dla każdego $n$, to
+    \[
+      \mathbb E(X_n\mid\F)\longrightarrow\mathbb E(X\mid\F)
+      \qquad\text{prawie na pewno}.
+    \]
+\end{enumerate}
+\end{twierdzenie}
+
+\begin{fakt}[Wyłączanie czynnika mierzalnego]
+\label{fakt:wwo-wylaczanie}
+Niech $X,XY\in L^1(\Omega)$, a $Y$ będzie rzeczywistą zmienną
+$\F$-mierzalną. Wówczas
+\[
+  \mathbb E(XY\mid\F)=Y\mathbb E(X\mid\F).
+\]
+\end{fakt}
+\begin{proof}[Szkic dowodu]
+Najpierw niech $Y=\mathbf1_B$, gdzie $B\in\F$.
+Dla każdego $A\in\F$ mamy $A\cap B\in\F$ i
+\begin{align*}
+  \int_A XY\,d\PP
+    &=\int_{A\cap B}X\,d\PP
+      =\int_{A\cap B}\mathbb E(X\mid\F)\,d\PP\\
+    &=\int_A\mathbf1_B\mathbb E(X\mid\F)\,d\PP
+      =\int_A Y\mathbb E(X\mid\F)\,d\PP.
+\end{align*}
+Iloczyn $Y\mathbb E(X\mid\F)$ jest całkowalny i $\F$-mierzalny,
+więc teza wynika z jednoznaczności. Przez liniowość przechodzimy do
+prostych zmiennych $\F$-mierzalnych, a przez ich ograniczone przybliżenia
+i twierdzenie~\ref{tw:wwo-zbieznosc} b) do dowolnej ograniczonej $Y$.
+
+W ogólnym przypadku bierzemy $Y_n=Y\mathbf1_{\{|Y|\leq n\}}$.
+Są to ograniczone zmienne $\F$-mierzalne, $XY_n\to XY$
+oraz $|XY_n|\leq|XY|\in L^1$. Stąd
+\[
+  \mathbb E(XY\mid\F)
+    =\lim_n\mathbb E(XY_n\mid\F)
+    =\lim_n Y_n\mathbb E(X\mid\F)
+    =Y\mathbb E(X\mid\F).
+\]
+Równość zapewnia także całkowalność prawej strony.
+\end{proof}
+
+\begin{twierdzenie}[Warunkowa nierówność Jensena]
+\label{tw:wwo-jensen}
+Niech $X\in L^1(\Omega)$, a $f\colon\R\to\R$ będzie funkcją wypukłą
+taką, że $f(X)\in L^1(\Omega)$. Wtedy dla każdego
+pod-$\sigma$-ciała $\F\subseteq\mathcal B$ zachodzi
+\[
+  f\bigl(\mathbb E(X\mid\F)\bigr)
+    \leq\mathbb E(f(X)\mid\F)
+    \qquad\text{prawie na pewno}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Każda skończona funkcja wypukła na $\R$ jest supremum przeliczalnej
+rodziny funkcji afinicznych. Istnieją więc ciągi współczynników
+$\alpha_n,\beta_n\in\R$ takie, że
+\[
+  f(x)=\sup_{n\geq1}(\alpha_n x+\beta_n),\qquad x\in\R.
+\]
+Można je otrzymać, wybierając proste podpierające wykres $f$
+w punktach wymiernych.
+Z monotoniczności~\eqref{eq:wwo-monotonicznosc}, liniowości i własności
+warunkowania stałej dla każdego $n$ otrzymujemy
+\[
+  \mathbb E(f(X)\mid\F)
+    \geq\mathbb E(\alpha_n X+\beta_n\mid\F)
+    =\alpha_n\mathbb E(X\mid\F)+\beta_n.
+\]
+Ponieważ rodzina jest przeliczalna, poza jednym zbiorem prawdopodobieństwa
+zero nierówności zachodzą jednocześnie dla wszystkich $n$.
+Biorąc supremum, dostajemy
+\[
+  \mathbb E(f(X)\mid\F)
+    \geq\sup_{n\geq1}\bigl(\alpha_n\mathbb E(X\mid\F)+\beta_n\bigr)
+    =f\bigl(\mathbb E(X\mid\F)\bigr).
+\]
+\end{proof}
+
+\section{Warunkowanie względem zmiennej losowej}
+\label{sec:wwo-wzgledem-zmiennej}
+
+\begin{definicja}
+\label{def:wwo-zmienna}
+Niech $X\in L^1(\Omega)$, a $Y$ będzie zmienną losową.
+\emph{Warunkową wartość oczekiwaną $X$ pod warunkiem $Y$} definiujemy przez
+\[
+  \mathbb E(X\mid Y)=\mathbb E(X\mid\sigma(Y)).
+\]
+Tego samego oznaczenia używamy, gdy $Y$ jest wektorem losowym.
+\end{definicja}
+
+\begin{twierdzenie}[Przedstawienie jako funkcja zmiennej warunkującej]
+\label{tw:wwo-funkcja-y}
+Niech $X\in L^1(\Omega)$ oraz $Y\colon\Omega\to\R^n$ będzie wektorem
+losowym. Istnieje funkcja borelowska $h\colon\R^n\to\R$ taka, że
+\[
+  \mathbb E(X\mid Y)=h(Y)\qquad\text{prawie na pewno}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Na $\operatorname{Borel}(\R^n)$ określamy skończoną miarę znakowaną
+\[
+  \mu(B)=\int_{\{Y\in B\}}X\,d\PP.
+\]
+Jest ona absolutnie ciągła względem rozkładu $\mu_Y$ wektora $Y$:
+\[
+  \mu_Y(B)=0\quad\Longrightarrow\quad\PP(Y\in B)=0
+    \quad\Longrightarrow\quad\mu(B)=0.
+\]
+Z twierdzenia Radona--Nikodyma istnieje borelowska funkcja
+$h\in L^1(\R^n,\mu_Y)$ taka, że
+\[
+  \mu(B)=\int_B h(y)\,d\mu_Y(y).
+\]
+Zmienna $h(Y)$ jest $\sigma(Y)$-mierzalna i całkowalna, ponieważ
+\[
+  \mathbb E|h(Y)|=\int_{\R^n}|h(y)|\,d\mu_Y(y)<\infty.
+\]
+Ponadto dla każdego zbioru borelowskiego $B\subseteq\R^n$
+ze wzoru na całkowanie względem rozkładu dostajemy
+\[
+  \int_{\{Y\in B\}}h(Y)\,d\PP
+    =\int_B h(y)\,d\mu_Y(y)
+    =\mu(B)=\int_{\{Y\in B\}}X\,d\PP.
+\]
+Każdy zbiór z $\sigma(Y)$ ma postać $\{Y\in B\}$ dla pewnego
+$B\in\operatorname{Borel}(\R^n)$. Zatem $h(Y)$ spełnia warunki
+definicji WWO względem $\sigma(Y)$, co kończy dowód.
+\end{proof}
+
+\begin{uwaga}[Oznaczenie wartości warunkowej]
+Dla funkcji $h$ z twierdzenia~\ref{tw:wwo-funkcja-y} piszemy
+\[
+  \mathbb E(X\mid Y=y)=h(y).
+\]
+Funkcja $h$ jest wyznaczona tylko z dokładnością do równości
+$\mu_Y$-prawie wszędzie. Jej wartości na zbiorach miary $\mu_Y$ równej
+zeru można zmieniać bez zmiany zmiennej $h(Y)$ prawie na pewno.
+\end{uwaga}
+
+\begin{przyklad}[Dyskretna zmienna warunkująca]
+\label{przykl:wwo-dyskretna}
+Niech $Y$ ma rozkład dyskretny oraz
+\[
+  S_Y=\{y\in\R:\PP(Y=y)>0\}.
+\]
+Zdarzenia $B_y=\{Y=y\}$, $y\in S_Y$, tworzą skończony lub przeliczalny
+rozbiór przestrzeni z dokładnością do zbioru prawdopodobieństwa zero.
+Na podstawie faktu~\ref{fakt:wwo-rozbior} otrzymujemy
+\[
+  \mathbb E(X\mid Y)
+    =\sum_{y\in S_Y}\mathbb E(X\mid B_y)\mathbf1_{B_y},
+  \qquad
+  \mathbb E(X\mid B_y)
+    =\frac1{\PP(Y=y)}\int_{\{Y=y\}}X\,d\PP.
+\]
+Możemy więc wybrać funkcję $h$ tak, aby
+\[
+  h(y)=\mathbb E(X\mid Y=y)
+    =\frac1{\PP(Y=y)}\int_{\{Y=y\}}X\,d\PP,
+    \qquad y\in S_Y.
+\]
+Poza $S_Y$ można przyjąć na przykład $h(y)=0$.
+\end{przyklad}

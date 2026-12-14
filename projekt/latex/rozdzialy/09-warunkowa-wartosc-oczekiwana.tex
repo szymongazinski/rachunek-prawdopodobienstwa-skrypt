@@ -1,0 +1,168 @@
+% Dalsza część wykładu 12: IMG_7403--IMG_7409.
+\chapter{Warunkowa wartość oczekiwana}
+\label{chap:warunkowa-wartosc-oczekiwana}
+
+\section{Definicja, istnienie i jednoznaczność}
+\label{sec:definicja-wwo}
+
+Niech $(\Omega,\mathcal B,\PP)$ będzie przestrzenią probabilistyczną,
+$X\in L^1(\Omega,\mathcal B,\PP)$, a $\F\subseteq\mathcal B$
+pod-$\sigma$-ciałem. Dla $A\in\F$ określamy
+\[
+  \mu_{\F}(A)=\int_A X\,d\PP.
+\]
+Jest to skończona miara znakowana na $(\Omega,\F)$.
+
+\begin{definicja}[Absolutna ciągłość miar]
+Mówimy, że miara $\mu$ (również znakowana) jest \emph{absolutnie ciągła}
+względem miary $\nu$, i piszemy $\mu\ll\nu$, jeżeli dla każdego
+zbioru mierzalnego $A$ zachodzi
+\[
+  \nu(A)=0\quad\Longrightarrow\quad\mu(A)=0.
+\]
+\end{definicja}
+
+Na przykład, jeżeli $\mu(A)=\int_A f\,d\lambda$, to $\mu\ll\lambda$.
+Funkcję $f$ zapisujemy jako pochodną Radona--Nikodyma
+$f=d\mu/d\lambda$; równoważnie piszemy $d\mu=f\,d\lambda$.
+
+W naszym przypadku $\mu_{\F}\ll\PP|_{\F}$, ponieważ całka $X$ po zbiorze
+prawdopodobieństwa zero jest równa zeru. Z twierdzenia Radona--Nikodyma
+dla skończonej miary znakowanej istnieje więc całkowalna funkcja
+$Y\colon\Omega\to\R$, mierzalna względem $\F$, taka, że
+\[
+  \mu_{\F}(A)=\int_A Y\,d\PP
+  \qquad\text{dla każdego }A\in\F.
+\]
+
+\begin{definicja}
+\label{def:wwo}
+Taką zmienną $Y$ nazywamy \emph{warunkową wartością oczekiwaną}
+zmiennej $X$ pod warunkiem $\sigma$-ciała $\F$ i oznaczamy
+\[
+  Y=\mathbb{E}(X\mid\F).
+\]
+Równoważnie, warunkowa wartość oczekiwana jest całkowalną zmienną losową
+spełniającą następujące dwa warunki:
+\begin{enumerate}[label=\alph*)]
+  \item $\mathbb{E}(X\mid\F)$ jest $\F$-mierzalna;
+  \item dla każdego $A\in\F$ zachodzi
+    \[
+      \int_A\mathbb{E}(X\mid\F)\,d\PP=\int_A X\,d\PP.
+    \]
+\end{enumerate}
+Warunkowa wartość oczekiwana jest wyznaczona z dokładnością do równości
+prawie na pewno.
+\end{definicja}
+
+Istnienie zapewnia powyższe zastosowanie twierdzenia Radona--Nikodyma.
+Sprawdzimy teraz jednoznaczność bezpośrednio z warunków a) i b).
+
+\begin{proof}[Dowód jednoznaczności]
+Niech $Y_1,Y_2\in L^1$ spełniają warunki z definicji~\ref{def:wwo}
+dla tej samej zmiennej $X$ i tego samego $\sigma$-ciała $\F$.
+Z mierzalności wynika, że
+\[
+  A=\{\omega\in\Omega:Y_1(\omega)\leq Y_2(\omega)\}\in\F.
+\]
+Wobec tego
+\begin{align*}
+  \mathbb{E}\bigl[\mathbf{1}_A(Y_1-Y_2)\bigr]
+    &=\int_A Y_1\,d\PP-\int_A Y_2\,d\PP\\
+    &=\int_A X\,d\PP-\int_A X\,d\PP=0.
+\end{align*}
+Zmienna $\mathbf{1}_A(Y_1-Y_2)$ jest niedodatnia i ma całkę zero,
+więc jest równa zeru prawie na pewno. Tak samo, stosując warunek b)
+do $A^c\in\F$, otrzymujemy
+$\mathbb{E}[\mathbf{1}_{A^c}(Y_1-Y_2)]=0$.
+Na $A^c$ różnica jest dodatnia, więc również tam musi być równa zeru
+prawie na pewno. Ostatecznie $Y_1=Y_2$ prawie na pewno.
+\end{proof}
+
+\section{Warunkowanie względem rozbioru przestrzeni}
+\label{sec:wwo-rozbior}
+
+\begin{fakt}
+\label{fakt:wwo-rozbior}
+Niech $\{B_n:n\in T\}$ będzie skończonym lub przeliczalnym rozbiorem
+$\Omega$ na rozłączne zdarzenia o $\PP(B_n)>0$.
+Jeżeli $X\in L^1(\Omega)$ i $\F=\sigma(B_n:n\in T)$, to
+\[
+  \mathbb{E}(X\mid\F)=\sum_{n\in T}b_n\mathbf{1}_{B_n},
+  \qquad
+  b_n=\mathbb{E}(X\mid B_n)
+    =\frac1{\PP(B_n)}\int_{B_n}X\,d\PP.
+\]
+Liczba $\mathbb{E}(X\mid B_n)$ jest wartością oczekiwaną względem
+prawdopodobieństwa warunkowego
+\[
+  \PP_{B_n}(A)=\PP(A\mid B_n)
+    =\frac{\PP(A\cap B_n)}{\PP(B_n)};
+  \qquad b_n=\int_\Omega X\,d\PP_{B_n}.
+\]
+\end{fakt}
+\begin{proof}
+Zmienna $Z=\sum_{n\in T}b_n\mathbf{1}_{B_n}$ jest $\F$-mierzalna
+i całkowalna, ponieważ
+\[
+  \mathbb{E}|Z|=\sum_{n\in T}|b_n|\PP(B_n)
+    \leq\sum_{n\in T}\int_{B_n}|X|\,d\PP=\mathbb{E}|X|<\infty.
+\]
+Na każdym elemencie rozbioru zachodzi warunek całkowy:
+\[
+  \int_{B_n}Z\,d\PP=b_n\PP(B_n)=\int_{B_n}X\,d\PP.
+\]
+Każdy zbiór z $\F$ jest sumą wybranych zbiorów $B_n$,
+więc równość całek zachodzi także na każdym $A\in\F$.
+Definicja~\ref{def:wwo} i jednoznaczność dają tezę.
+\end{proof}
+
+Sumując po całym rozbiorze, otrzymujemy wzór na całkowitą wartość oczekiwaną:
+\[
+  \mathbb{E}X=\sum_{n\in T}\mathbb{E}(X\mid B_n)\PP(B_n).
+\]
+
+\begin{przyklad}[Średnie na elementach rozbioru]
+\label{przykl:wwo-trzy-przedzialy}
+Na przestrzeni $\Omega=[0,1]$ z miarą Lebesgue'a $\PP$ rozważmy zmienną
+\[
+  X(x)=
+  \begin{cases}
+    3,&0\leq x\leq2/5,\\
+    2,&2/5<x\leq3/5,\\
+    1,&3/5<x\leq1.
+  \end{cases}
+\]
+Oznaczmy $B_1=[0,2/5]$, $B_2=(2/5,3/5]$ i $B_3=(3/5,1]$.
+Wówczas
+\[
+  \sigma(X)=\{\varnothing,B_1,B_2,B_3,
+    B_1\cup B_2,B_1\cup B_3,B_2\cup B_3,\Omega\}.
+\]
+Niech $Y(x)=x$. Obliczymy $\mathbb{E}(Y\mid\sigma(X))$.
+Z faktu~\ref{fakt:wwo-rozbior} współczynniki są średnimi $Y$
+na odpowiednich przedziałach:
+\begin{align*}
+  b_1&=\frac1{2/5}\int_0^{2/5}x\,dx
+       =\frac52\cdot\frac2{25}=\frac15,\\
+  b_2&=\frac1{1/5}\int_{2/5}^{3/5}x\,dx
+       =5\cdot\frac1{10}=\frac12,\\
+  b_3&=\frac1{2/5}\int_{3/5}^1x\,dx
+       =\frac52\cdot\frac8{25}=\frac45.
+\end{align*}
+Zatem
+\[
+  \mathbb{E}(Y\mid\sigma(X))
+    =\frac15\mathbf{1}_{B_1}+\frac12\mathbf{1}_{B_2}
+      +\frac45\mathbf{1}_{B_3}.
+\]
+Otrzymaną funkcję przedstawia rysunek~\ref{rys:wwo-przedzialy}.
+\end{przyklad}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{wwo-na-przedzialach.pdf}
+  \caption{Warunkowa wartość oczekiwana $Y(x)=x$ względem rozbioru
+    $B_1,B_2,B_3$ jest stała na każdym z jego elementów.}
+  \label{rys:wwo-przedzialy}
+\end{figure}

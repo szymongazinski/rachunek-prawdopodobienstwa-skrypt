@@ -24,7 +24,7 @@
 \input{rozdzialy/01-wlasnosci}
 \input{rozdzialy/02-warunkowe}
 \input{rozdzialy/03-niezaleznosc}
-% Spis w obu wariantach dzielimy na dwie strony między rozdziałami.
+% Podział spisu między rozdziałami: dwie strony, a w chronologii trzy.
 \addtocontents{toc}{\protect\newpage}
 \input{rozdzialy/04-zmienne-losowe}
 \input{rozdzialy/04-funkcje-niezaleznych}
@@ -34,10 +34,13 @@
 \input{rozdzialy/06-parametry-rozkladow}
 \input{rozdzialy/06-wariancja-i-momenty}
 \input{rozdzialy/06-kowariancja-i-nierownosci}
+\ifchronologia\addtocontents{toc}{\protect\newpage}\fi
 \input{rozdzialy/07-wektory-losowe}
 \input{rozdzialy/07-niezaleznosc-i-gestosci-wektorow}
 \input{rozdzialy/07-splot-i-zmiana-zmiennych}
 \input{rozdzialy/07-zastosowania-zmiany-zmiennych}
 \input{rozdzialy/08-wielowymiarowy-rozklad-normalny}
+\input{rozdzialy/08-wlasnosci-i-przyklady-normalnego}
+\input{rozdzialy/09-warunkowa-wartosc-oczekiwana}
 
 \end{document}

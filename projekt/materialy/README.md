@@ -435,6 +435,61 @@ Uwagi do transkrypcji:
   z informacją, że jest to propozycja autora skryptu. Adres potwierdzono
   przez GitHub Pages API repozytorium convolution-sandbox.
 
+## 2026-12-14: wykład 12 z 10 grudnia
+
+Użytkownik wskazał, że materiał pochodzi z ostatniego czwartku,
+czyli 10 grudnia 2026 r. Oryginały HEIC otrzymane 14 grudnia zachowano
+bez zmian w `2026-12-14/`; kopie JPEG do odczytu pozostają w build/.
+Kolejność treści: IMG_7397--IMG_7409. Plik IMG_7402.heic jest wąskim
+kadrem z dokończeniem obliczenia kowariancji i zachowuje małe litery rozszerzenia.
+
+| Zdjęcie | Treść |
+| --- | --- |
+| `IMG_7397.HEIC`, `IMG_7398.HEIC` | Obraz afiniczny standardowego wektora normalnego: średnia, kowariancja, wariancje, macierz odwrotna i gęstość. |
+| `IMG_7399.HEIC` | Rozwinięcie gęstości przykładu; normalność kombinacji liniowych i kryterium niezależności współrzędnych wektora normalnego. |
+| `IMG_7400.HEIC`, `IMG_7401.HEIC`, `IMG_7402.heic` | Odczytywanie rozkładów brzegowych z gęstości normalnej i niezależność X oraz Y+X/2. |
+| `IMG_7403.HEIC` | Miara znakowana określona przez całkę X na pod-sigma-ciele. |
+| `IMG_7404.HEIC` | Absolutna ciągłość miar, pochodna Radona--Nikodyma i istnienie funkcji mierzalnej względem pod-sigma-ciała. |
+| `IMG_7405.HEIC` | Definicja warunkowej wartości oczekiwanej i jej dwa warunki. |
+| `IMG_7406.HEIC` | Istnienie przez twierdzenie Radona--Nikodyma i dowód jednoznaczności prawie na pewno. |
+| `IMG_7407.HEIC`, `IMG_7408.HEIC` | Wzór dla rozbioru przestrzeni, warunkowanie względem zdarzenia i całkowita wartość oczekiwana. |
+| `IMG_7409.HEIC` | Przykład na [0,1]: sigma-ciało trzech przedziałów, Y(x)=x, średnia na pierwszym przedziale i początek wykresu. |
+
+Uwagi do transkrypcji:
+
+- Wykład 12 zaczyna się od przykładu z IMG_7397; zachowano kolejność
+  przykład, twierdzenie, drugi przykład, warunkowa wartość oczekiwana.
+- Pierwsze przekształcenie odczytano jako
+  L(x_1,x_2) = (x_1+x_2-1, 2x_1-3x_2+2), zgodnie z m=(-1,2)
+  i macierzą A z tablicy. C_Y = [[2,-1],[-1,13]], det C_Y = 25,
+  C_Y^(-1) = [[13,1],[1,2]]/25.
+- Rozwinięcie formy kwadratowej u góry IMG_7399 nie zgadza się
+  z wcześniejszą macierzą i przesunięciem. Zapisano zgodne rozwinięcie
+  13(y_1+1)^2 + 2(y_1+1)(y_2-2) + 2(y_2-2)^2
+  = 13y_1^2 + 2y_1y_2 + 2y_2^2 + 22y_1 - 6y_2 + 17.
+- W twierdzeniu zachowano zakres niezdegenerowanych wektorów normalnych
+  z poprzedniego wykładu. Dla kombinacji liniowej podano także parametry
+  wynikające ze średniej i macierzy kowariancji.
+- W drugim przykładzie C_Z = [[4,-2],[-2,2]]. Normalność pary
+  (X,Y+X/2) uzasadniono liniowym obrazem całego wektora normalnego;
+  sama normalność dwóch zmiennych z osobna nie wystarcza do tego wniosku.
+- W nowym rozdziale zachowano oznaczenia tablicowe: pełne sigma-ciało
+  to mathcal B, a pod-sigma-ciało to F. Dla X z L^1 miara mu_F
+  jest skończoną miarą znakowaną i jest absolutnie ciągła względem
+  ograniczenia P do F, więc stosuje się wersję Radona--Nikodyma dla miar znakowanych.
+- W równoważnej definicji dopisano całkowalność i jednoznaczność
+  z dokładnością do równości prawie na pewno. W dowodzie z IMG_7406
+  jawnie zapisano także argument na dopełnieniu zbioru {Y_1 <= Y_2}.
+- Dla rozbioru dopisano oszacowanie zapewniające całkowalność sumy
+  i przejście od pojedynczych B_n do dowolnej sumy elementów rozbioru.
+  Rozróżniono liczbę E(X|B_n) od zmiennej E(X|F).
+- W przykładzie końcowym zapisano B_3=(3/5,1], aby rozbiór obejmował
+  całą wskazaną przestrzeń [0,1]. Zachowano obliczenie b_1=1/5;
+  pozostałe średnie uzupełniono do b_2=1/2 i b_3=4/5.
+  Ułamki 2/5 i 3/5 odpowiadają tablicowym 0,4 oraz 0,6.
+- Częściowy szkic z IMG_7409 uzupełniono do pełnego wykresu w osobnym,
+  edytowalnym źródle `grafika/wwo-na-przedzialach.tex`.
+
 ## Granice wykładów
 
 Wykład 1 obejmuje dotychczasowy materiał i stwierdzenia wszystkich siedmiu
@@ -481,3 +536,8 @@ funkcji wektora, splot oraz zmianę zmiennych w gęstości.
 Wykład 11 zaczyna się od kwadratu zmiennej wykładniczej. Dalej obejmuje
 wyprowadzenie gęstości sumy i iloczynu, standaryzację rozkładu normalnego,
 regułę trzech sigma, macierz kowariancji i wielowymiarowy rozkład normalny.
+
+Wykład 12 zaczyna się od przykładu obrazu afinicznego wektora normalnego.
+Dalej obejmuje normalność kombinacji liniowych, kryterium niezależności
+współrzędnych wektora normalnego i kolejny przykład, a następnie
+warunkową wartość oczekiwaną, jej istnienie, jednoznaczność i wzór dla rozbioru.

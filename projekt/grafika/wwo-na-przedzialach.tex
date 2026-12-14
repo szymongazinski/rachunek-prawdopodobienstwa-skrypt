@@ -1,0 +1,22 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[OT4,plmath]{polski}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=8cm,y=4.4cm,>=stealth,font=\large]
+  \draw[->] (-.04,0)--(1.1,0) node[right] {$x$};
+  \draw[->] (0,-.04)--(0,1.12);
+  \draw[densely dotted,thick] (0,0)--(1,1);
+  \node[above left] at (1,1.02) {$Y(x)=x$};
+  \draw[very thick] (0,.2)--(.4,.2) (.4,.5)--(.6,.5) (.6,.8)--(1,.8);
+  \foreach \x/\lab in {.4/{\frac25},.6/{\frac35},1/{1}} {
+    \draw (\x,.012)--(\x,-.012) node[below] {$\lab$};
+  }
+  \foreach \y/\lab in {.2/{\frac15},.5/{\frac12},.8/{\frac45}} {
+    \draw (.008,\y)--(-.008,\y) node[left] {$\lab$};
+  }
+  \fill (0,.2) circle (1.8pt) (.4,.2) circle (1.8pt)
+    (.6,.5) circle (1.8pt) (1,.8) circle (1.8pt);
+  \draw[fill=white] (.4,.5) circle (1.8pt) (.6,.8) circle (1.8pt);
+  \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{document}

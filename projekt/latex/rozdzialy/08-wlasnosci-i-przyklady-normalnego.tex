@@ -1,0 +1,112 @@
+% Wykład 12 (10 grudnia): IMG_7397--IMG_7402, w kolejności zdjęć.
+% Znacznik i początek treści pozostają razem na nowej stronie chronologii.
+\ifchronologia\clearpage\fi
+\poczatekwykladu{12}
+
+\section{Przykłady i własności wektora normalnego}
+\label{sec:przyklady-wlasnosci-normalnego}
+
+\begin{przyklad}[Obraz afiniczny standardowego wektora]
+\label{przykl:afiniczny-normalny-dwuwymiarowy}
+Niech $X=(X_1,X_2)^{\mathsf T}\sim N(0,I_2)$ oraz
+\[
+  L(x_1,x_2)=(x_1+x_2-1,\,2x_1-3x_2+2).
+\]
+Wektor $Y=L(X)$ ma postać $Y=AX+m$, gdzie
+\[
+  A=\begin{pmatrix}1&1\\2&-3\end{pmatrix},
+  \qquad m=\begin{pmatrix}-1\\2\end{pmatrix}.
+\]
+Ponieważ $\det A=-5\ne0$, wektor $Y$ ma rozkład normalny $N(m,C_Y)$.
+Obliczymy jego macierz kowariancji i gęstość.
+
+Zmienne $X_1$ i $X_2$ są niezależne, mają średnie zero i wariancje jeden.
+Zatem $\mathbb{E}Y=m$ oraz
+\begin{align*}
+  \operatorname{Cov}(Y_1,Y_2)
+    &=\operatorname{Cov}(X_1+X_2-1,\,2X_1-3X_2+2)\\
+    &=2\operatorname{Var}X_1-3\operatorname{Var}X_2=2-3=-1,\\
+  \operatorname{Var}Y_1
+    &=\operatorname{Var}X_1+\operatorname{Var}X_2
+      +2\operatorname{Cov}(X_1,X_2)=2,\\
+  \operatorname{Var}Y_2
+    &=4\operatorname{Var}X_1+9\operatorname{Var}X_2
+      -12\operatorname{Cov}(X_1,X_2)=13.
+\end{align*}
+Otrzymujemy więc
+\[
+  C_Y=AA^{\mathsf T}=\begin{pmatrix}2&-1\\-1&13\end{pmatrix},
+  \qquad \det C_Y=25,
+  \qquad C_Y^{-1}=\frac1{25}\begin{pmatrix}13&1\\1&2\end{pmatrix}.
+\]
+Gęstość $Y$ jest równa
+\begin{align*}
+  f_Y(y_1,y_2)
+    &=\frac1{10\pi}\exp\!\left[-\frac1{50}
+      \bigl(13(y_1+1)^2+2(y_1+1)(y_2-2)+2(y_2-2)^2\bigr)\right]\\
+    &=\frac1{10\pi}\exp\!\left[-\frac1{50}
+      \bigl(13y_1^2+2y_1y_2+2y_2^2+22y_1-6y_2+17\bigr)\right].
+\end{align*}
+\end{przyklad}
+
+\begin{twierdzenie}[Własności rozkładu normalnego]
+\label{tw:wlasnosci-wektora-normalnego}
+Niech $X=(X_1,\ldots,X_n)^{\mathsf T}$ ma niezdegenerowany rozkład
+normalny $N(m,C_X)$.
+\begin{enumerate}[label=\alph*)]
+  \item Dla każdego niezerowego $a=(a_1,\ldots,a_n)^{\mathsf T}\in\R^n$
+    zmienna $a_1X_1+\cdots+a_nX_n$ ma jednowymiarowy rozkład normalny.
+    Jej parametry są równe
+    \[
+      a^{\mathsf T}X\sim N\bigl(a^{\mathsf T}m,\,a^{\mathsf T}C_Xa\bigr).
+    \]
+  \item Współrzędne $X_1,\ldots,X_n$ są niezależne wtedy i tylko wtedy,
+    gdy $\operatorname{Cov}(X_i,X_j)=0$ dla wszystkich $i\ne j$.
+\end{enumerate}
+\end{twierdzenie}
+
+\begin{przyklad}[Rozkłady brzegowe i niezależność kombinacji liniowych]
+Niech para $(X,Y)$ ma gęstość
+\[
+  f(x,y)=\frac1{4\pi}\exp\!\left[-\frac12
+    \left(\frac{x^2}{2}+xy+y^2\right)\right],
+  \qquad (x,y)\in\R^2.
+\]
+Wyznaczymy rozkłady brzegowe oraz zbadamy niezależność zmiennych
+$X$ i $Y+X/2$.
+
+Formę kwadratową w wykładniku zapisujemy jako
+\[
+  \frac{x^2}{2}+xy+y^2
+    =\left\langle
+      \begin{pmatrix}1/2&1/2\\1/2&1\end{pmatrix}
+      \begin{pmatrix}x\\y\end{pmatrix},
+      \begin{pmatrix}x\\y\end{pmatrix}\right\rangle.
+\]
+Jest to gęstość wektora normalnego $Z=(X,Y)^{\mathsf T}$ o średniej zero
+i odwrotności macierzy kowariancji
+\[
+  C_Z^{-1}=\begin{pmatrix}1/2&1/2\\1/2&1\end{pmatrix},
+  \qquad \det C_Z^{-1}=\frac14.
+\]
+Wobec tego
+\[
+  C_Z=4\begin{pmatrix}1&-1/2\\-1/2&1/2\end{pmatrix}
+    =\begin{pmatrix}4&-2\\-2&2\end{pmatrix}.
+\]
+Z punktu a) twierdzenia~\ref{tw:wlasnosci-wektora-normalnego}
+oraz elementów przekątnej odczytujemy rozkłady brzegowe:
+\[
+  X\sim N(0,4),\qquad Y\sim N(0,2).
+\]
+
+Para $(X,Y+X/2)$ jest nieosobliwym liniowym obrazem wektora $Z$,
+więc również ma dwuwymiarowy rozkład normalny. Ponadto
+\[
+  \operatorname{Cov}\!\left(X,Y+\frac X2\right)
+    =\operatorname{Cov}(X,Y)+\frac12\operatorname{Var}X
+    =-2+\frac12\cdot4=0.
+\]
+Z punktu b) poprzedniego twierdzenia wynika, że zmienne $X$ i $Y+X/2$
+są niezależne.
+\end{przyklad}

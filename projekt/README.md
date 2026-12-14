@@ -92,6 +92,10 @@ Obejmuje wyprowadzenie splotu i gęstości iloczynu, standaryzację,
 regułę trzech sigma, macierz kowariancji oraz wielowymiarowy rozkład normalny.
 Przy definicji splotu zamieszczono kursywą propozycję autora skryptu:
 [interaktywną wizualizację splotu](https://szymongazinski.github.io/convolution-sandbox/).
+Wykład 12, z czwartku 10 grudnia, zaczyna się od afinicznego obrazu
+dwuwymiarowego wektora normalnego. Dalej obejmuje własności rozkładu
+normalnego oraz warunkową wartość oczekiwaną: istnienie, jednoznaczność
+i warunkowanie względem rozbioru przestrzeni.
 
 ## Formatowanie
 

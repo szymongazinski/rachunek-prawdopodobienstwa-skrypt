@@ -78,6 +78,10 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
   Wykład 11 zaczyna się od kwadratu zmiennej wykładniczej; obejmuje
   wyprowadzenie splotu i gęstości iloczynu, standaryzację normalną,
   regułę trzech sigma, macierz kowariancji oraz wielowymiarowy rozkład normalny.
+  Wykład 12 (z czwartku 10 grudnia) zaczyna się od przykładu afinicznego
+  obrazu standardowego wektora dwuwymiarowego. Dalej obejmuje własności
+  wektora normalnego oraz definicję, istnienie i jednoznaczność warunkowej
+  wartości oczekiwanej, warunkowanie względem rozbioru i przykład przedziałów.
 - Przy definicji splotu zachowuj uwagę kursywą z hiperlinkiem do
   `https://szymongazinski.github.io/convolution-sandbox/` i informacją,
   że wizualizacja jest propozycją autora skryptu, zgodnie z poleceniem użytkownika.
@@ -105,8 +109,7 @@ Nie przenoś ponownie katalogu głównego repozytorium do folderu `projekt/`.
 
 ## EasyShut
 
-Podczas pracy używaj `C:\Users\szymo\AppData\Local\Programs\easyshut\EasyShut.exe -n`
-i sprawdzaj `-status`. Przed uruchomieniem upewnij się, że pomoc/status
-potwierdza respektowanie wygaszania Windows bez `-screen_on`.
-Nie dodawaj `-screen_on`, nie ustawiaj czasowego wyłączenia, nie zamykaj
-głównego okna EasyShut. Po pracy pozostaw tryb „Nigdy” i komputer włączony.
+Nie przewiduj czasu ukończenia przez ustawianie czasowego wyłączenia.
+Po zakończeniu pracy pozostaw komputer włączony. Wyłączenie komputera
+wymaga nowego wyraźnego polecenia użytkownika. Nie zamykaj głównego okna
+EasyShut, bo kończy to blokadę usypiania.
